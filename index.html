@@ -340,96 +340,262 @@
       // Core
       { id: 'ex_hanging_leg', name: 'Hanging Leg Raise', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 60 },
       { id: 'ex_cable_crunch', name: 'Cable Crunch', muscle: 'Core', equipment: 'Cable', defaultRest: 60 },
-      { id: 'ex_plank', name: 'Weighted Plank', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 60 }
+      { id: 'ex_plank', name: 'Weighted Plank', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 60 },
+      // Cut Cardio & Home Workout
+      { id: 'ex_treadmill', name: 'Incline Treadmill Walk (min)', muscle: 'Legs', equipment: 'Machine', defaultRest: 30 },
+      { id: 'ex_pushups', name: 'Push-Ups (Home Bodyweight)', muscle: 'Chest', equipment: 'Bodyweight', defaultRest: 60 },
+      { id: 'ex_bw_squat', name: 'Bodyweight / Jump Squats', muscle: 'Legs', equipment: 'Bodyweight', defaultRest: 60 },
+      { id: 'ex_mountain_climbers', name: 'Mountain Climbers', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 45 },
+      { id: 'ex_burpees', name: 'Burpees (HIIT)', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 60 },
+      { id: 'ex_bicycle_crunch', name: 'Bicycle Crunches', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 45 },
+      { id: 'ex_glute_bridge', name: 'Glute Bridges (Home)', muscle: 'Legs', equipment: 'Bodyweight', defaultRest: 45 },
+      { id: 'ex_superman', name: 'Superman Back Extensions', muscle: 'Back', equipment: 'Bodyweight', defaultRest: 45 },
+      { id: 'ex_dead_bug', name: 'Dead Bug (Core Stability)', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 45 },
+      { id: 'ex_mobility', name: 'Walk + Mobility Flow (min)', muscle: 'Core', equipment: 'Bodyweight', defaultRest: 30 }
     ];
 
     const DEFAULT_ROUTINES = [
       {
-        id: 'rt_push',
-        name: 'Push Day (Heavy)',
+        id: 'rt_cut_day1',
+        dayIndex: 0,
+        location: 'Gym',
+        focus: 'Heavy Upper Strength + Cut Cardio',
+        estBurnKcal: 430,
+        name: 'Day 1 · Upper Power (Push)',
         color: '#1F8BFF',
         exercises: [
           { exerciseId: 'ex_bench', restSec: 150, sets: [{ type: 'W', weight: 40, reps: 10 }, { type: 'N', weight: 80, reps: 6 }, { type: 'N', weight: 80, reps: 6 }, { type: 'N', weight: 80, reps: 6 }] },
-          { exerciseId: 'ex_incline_db', restSec: 120, sets: [{ type: 'N', weight: 28, reps: 10 }, { type: 'N', weight: 28, reps: 10 }, { type: 'N', weight: 28, reps: 9 }] },
-          { exerciseId: 'ex_ohp', restSec: 120, sets: [{ type: 'N', weight: 50, reps: 8 }, { type: 'N', weight: 50, reps: 8 }, { type: 'N', weight: 50, reps: 7 }] },
-          { exerciseId: 'ex_lat_raise', restSec: 60, sets: [{ type: 'N', weight: 10, reps: 15 }, { type: 'N', weight: 10, reps: 15 }, { type: 'D', weight: 8, reps: 12 }] },
-          { exerciseId: 'ex_tricep_push', restSec: 75, sets: [{ type: 'N', weight: 25, reps: 12 }, { type: 'N', weight: 25, reps: 12 }, { type: 'N', weight: 25, reps: 12 }] }
+          { exerciseId: 'ex_incline_db', restSec: 120, sets: [{ type: 'N', weight: 26, reps: 10 }, { type: 'N', weight: 26, reps: 10 }, { type: 'N', weight: 26, reps: 10 }] },
+          { exerciseId: 'ex_ohp', restSec: 120, sets: [{ type: 'N', weight: 47.5, reps: 8 }, { type: 'N', weight: 47.5, reps: 8 }, { type: 'N', weight: 47.5, reps: 8 }] },
+          { exerciseId: 'ex_lat_raise', restSec: 60, sets: [{ type: 'N', weight: 10, reps: 15 }, { type: 'N', weight: 10, reps: 15 }, { type: 'D', weight: 7.5, reps: 15 }] },
+          { exerciseId: 'ex_tricep_push', restSec: 60, sets: [{ type: 'N', weight: 25, reps: 12 }, { type: 'N', weight: 25, reps: 12 }, { type: 'N', weight: 25, reps: 12 }] },
+          { exerciseId: 'ex_treadmill', restSec: 30, sets: [{ type: 'N', weight: 0, reps: 15 }] }
         ]
       },
       {
-        id: 'rt_pull',
-        name: 'Pull Day (Strength)',
-        color: '#30D158',
-        exercises: [
-          { exerciseId: 'ex_deadlift', restSec: 180, sets: [{ type: 'W', weight: 60, reps: 8 }, { type: 'N', weight: 120, reps: 5 }, { type: 'N', weight: 120, reps: 5 }, { type: 'N', weight: 120, reps: 5 }] },
-          { exerciseId: 'ex_pullup', restSec: 120, sets: [{ type: 'N', weight: 0, reps: 8 }, { type: 'N', weight: 0, reps: 8 }, { type: 'N', weight: 0, reps: 7 }] },
-          { exerciseId: 'ex_seated_row', restSec: 90, sets: [{ type: 'N', weight: 60, reps: 10 }, { type: 'N', weight: 60, reps: 10 }, { type: 'N', weight: 60, reps: 10 }] },
-          { exerciseId: 'ex_face_pull', restSec: 60, sets: [{ type: 'N', weight: 20, reps: 15 }, { type: 'N', weight: 20, reps: 15 }, { type: 'N', weight: 20, reps: 15 }] },
-          { exerciseId: 'ex_hammer_curl', restSec: 75, sets: [{ type: 'N', weight: 14, reps: 12 }, { type: 'N', weight: 14, reps: 12 }, { type: 'N', weight: 14, reps: 10 }] }
-        ]
-      },
-      {
-        id: 'rt_legs',
-        name: 'Leg Day (Squat Focus)',
+        id: 'rt_cut_day2',
+        dayIndex: 1,
+        location: 'Gym',
+        focus: 'Lower Strength Retention (Squat Focus)',
+        estBurnKcal: 480,
+        name: 'Day 2 · Legs & Core (Cut)',
         color: '#FF9F0A',
         exercises: [
           { exerciseId: 'ex_squat', restSec: 180, sets: [{ type: 'W', weight: 60, reps: 8 }, { type: 'N', weight: 110, reps: 5 }, { type: 'N', weight: 110, reps: 5 }, { type: 'N', weight: 110, reps: 5 }] },
           { exerciseId: 'ex_rdl', restSec: 150, sets: [{ type: 'N', weight: 90, reps: 8 }, { type: 'N', weight: 90, reps: 8 }, { type: 'N', weight: 90, reps: 8 }] },
-          { exerciseId: 'ex_leg_press', restSec: 120, sets: [{ type: 'N', weight: 160, reps: 12 }, { type: 'N', weight: 160, reps: 12 }, { type: 'N', weight: 160, reps: 10 }] },
+          { exerciseId: 'ex_leg_press', restSec: 120, sets: [{ type: 'N', weight: 150, reps: 12 }, { type: 'N', weight: 150, reps: 12 }, { type: 'N', weight: 150, reps: 12 }] },
           { exerciseId: 'ex_leg_curl', restSec: 75, sets: [{ type: 'N', weight: 45, reps: 12 }, { type: 'N', weight: 45, reps: 12 }, { type: 'N', weight: 45, reps: 12 }] },
-          { exerciseId: 'ex_calf_raise', restSec: 60, sets: [{ type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }] }
+          { exerciseId: 'ex_calf_raise', restSec: 60, sets: [{ type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }] },
+          { exerciseId: 'ex_hanging_leg', restSec: 60, sets: [{ type: 'N', weight: 0, reps: 12 }, { type: 'N', weight: 0, reps: 12 }, { type: 'N', weight: 0, reps: 12 }] }
+        ]
+      },
+      {
+        id: 'rt_cut_day3',
+        dayIndex: 2,
+        location: 'Gym',
+        focus: 'Posterior Chain & Pull Strength',
+        estBurnKcal: 450,
+        name: 'Day 3 · Back & Biceps (Pull)',
+        color: '#30D158',
+        exercises: [
+          { exerciseId: 'ex_deadlift', restSec: 180, sets: [{ type: 'W', weight: 60, reps: 8 }, { type: 'N', weight: 120, reps: 5 }, { type: 'N', weight: 120, reps: 5 }, { type: 'N', weight: 120, reps: 5 }] },
+          { exerciseId: 'ex_pullup', restSec: 120, sets: [{ type: 'N', weight: 0, reps: 8 }, { type: 'N', weight: 0, reps: 8 }, { type: 'N', weight: 0, reps: 8 }] },
+          { exerciseId: 'ex_seated_row', restSec: 90, sets: [{ type: 'N', weight: 60, reps: 10 }, { type: 'N', weight: 60, reps: 10 }, { type: 'N', weight: 60, reps: 10 }] },
+          { exerciseId: 'ex_face_pull', restSec: 60, sets: [{ type: 'N', weight: 20, reps: 15 }, { type: 'N', weight: 20, reps: 15 }, { type: 'N', weight: 20, reps: 15 }] },
+          { exerciseId: 'ex_hammer_curl', restSec: 60, sets: [{ type: 'N', weight: 14, reps: 12 }, { type: 'N', weight: 14, reps: 12 }, { type: 'N', weight: 14, reps: 12 }] },
+          { exerciseId: 'ex_cable_crunch', restSec: 60, sets: [{ type: 'N', weight: 30, reps: 15 }, { type: 'N', weight: 30, reps: 15 }, { type: 'N', weight: 30, reps: 15 }] }
+        ]
+      },
+      {
+        id: 'rt_cut_day4',
+        dayIndex: 3,
+        location: 'Gym',
+        focus: 'Delts, Arms & Fat-Burn Incline Walk',
+        estBurnKcal: 410,
+        name: 'Day 4 · Shoulders, Arms & Cardio',
+        color: '#BF5AF2',
+        exercises: [
+          { exerciseId: 'ex_db_shoulder', restSec: 120, sets: [{ type: 'N', weight: 22, reps: 10 }, { type: 'N', weight: 22, reps: 10 }, { type: 'N', weight: 22, reps: 10 }] },
+          { exerciseId: 'ex_cable_lat', restSec: 60, sets: [{ type: 'N', weight: 7.5, reps: 15 }, { type: 'N', weight: 7.5, reps: 15 }, { type: 'N', weight: 7.5, reps: 15 }, { type: 'N', weight: 7.5, reps: 15 }] },
+          { exerciseId: 'ex_rear_delt', restSec: 60, sets: [{ type: 'N', weight: 35, reps: 15 }, { type: 'N', weight: 35, reps: 15 }, { type: 'N', weight: 35, reps: 15 }] },
+          { exerciseId: 'ex_bb_curl', restSec: 75, sets: [{ type: 'N', weight: 30, reps: 10 }, { type: 'N', weight: 30, reps: 10 }, { type: 'N', weight: 30, reps: 10 }] },
+          { exerciseId: 'ex_skullcrusher', restSec: 75, sets: [{ type: 'N', weight: 25, reps: 10 }, { type: 'N', weight: 25, reps: 10 }, { type: 'N', weight: 25, reps: 10 }] },
+          { exerciseId: 'ex_treadmill', restSec: 30, sets: [{ type: 'N', weight: 0, reps: 20 }] }
+        ]
+      },
+      {
+        id: 'rt_cut_day5',
+        dayIndex: 4,
+        location: 'Gym',
+        focus: 'High-Density Upper/Lower Cut Finisher',
+        estBurnKcal: 470,
+        name: 'Day 5 · Full Body Cut Hypertrophy',
+        color: '#FF453A',
+        exercises: [
+          { exerciseId: 'ex_incline_bb', restSec: 120, sets: [{ type: 'N', weight: 65, reps: 8 }, { type: 'N', weight: 65, reps: 8 }, { type: 'N', weight: 65, reps: 8 }] },
+          { exerciseId: 'ex_bb_row', restSec: 120, sets: [{ type: 'N', weight: 70, reps: 10 }, { type: 'N', weight: 70, reps: 10 }, { type: 'N', weight: 70, reps: 10 }] },
+          { exerciseId: 'ex_lunges', restSec: 90, sets: [{ type: 'N', weight: 16, reps: 12 }, { type: 'N', weight: 16, reps: 12 }, { type: 'N', weight: 16, reps: 12 }] },
+          { exerciseId: 'ex_leg_ext', restSec: 60, sets: [{ type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }, { type: 'N', weight: 50, reps: 15 }] },
+          { exerciseId: 'ex_cable_fly', restSec: 60, sets: [{ type: 'N', weight: 15, reps: 15 }, { type: 'N', weight: 15, reps: 15 }, { type: 'N', weight: 15, reps: 15 }] },
+          { exerciseId: 'ex_plank', restSec: 45, sets: [{ type: 'N', weight: 10, reps: 60 }, { type: 'N', weight: 10, reps: 60 }, { type: 'N', weight: 10, reps: 60 }] }
+        ]
+      },
+      {
+        id: 'rt_cut_day6',
+        dayIndex: 5,
+        location: 'Home',
+        focus: 'No-Equipment HIIT, Core & Calorie Burn',
+        estBurnKcal: 340,
+        name: 'Day 6 · Home HIIT & Core Burn',
+        color: '#64D2FF',
+        exercises: [
+          { exerciseId: 'ex_pushups', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 15 }, { type: 'N', weight: 0, reps: 15 }, { type: 'N', weight: 0, reps: 15 }, { type: 'N', weight: 0, reps: 15 }] },
+          { exerciseId: 'ex_bw_squat', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }] },
+          { exerciseId: 'ex_mountain_climbers', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 30 }, { type: 'N', weight: 0, reps: 30 }, { type: 'N', weight: 0, reps: 30 }] },
+          { exerciseId: 'ex_burpees', restSec: 60, sets: [{ type: 'N', weight: 0, reps: 12 }, { type: 'N', weight: 0, reps: 12 }, { type: 'N', weight: 0, reps: 12 }] },
+          { exerciseId: 'ex_bicycle_crunch', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }] },
+          { exerciseId: 'ex_plank', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 60 }, { type: 'N', weight: 0, reps: 60 }] }
+        ]
+      },
+      {
+        id: 'rt_cut_day7',
+        dayIndex: 6,
+        location: 'Home',
+        focus: 'Active Recovery, Steps & Mobility',
+        estBurnKcal: 240,
+        name: 'Day 7 · Home Recovery & Core',
+        color: '#30D158',
+        exercises: [
+          { exerciseId: 'ex_mobility', restSec: 30, sets: [{ type: 'N', weight: 0, reps: 30 }] },
+          { exerciseId: 'ex_glute_bridge', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }, { type: 'N', weight: 0, reps: 20 }] },
+          { exerciseId: 'ex_superman', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 15 }, { type: 'N', weight: 0, reps: 15 }, { type: 'N', weight: 0, reps: 15 }] },
+          { exerciseId: 'ex_dead_bug', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 16 }, { type: 'N', weight: 0, reps: 16 }, { type: 'N', weight: 0, reps: 16 }] },
+          { exerciseId: 'ex_plank', restSec: 45, sets: [{ type: 'N', weight: 0, reps: 60 }, { type: 'N', weight: 0, reps: 60 }] }
         ]
       }
     ];
 
-    const FOOD_CATEGORIES = ['All', 'Indian', 'Protein', 'Carbs/Fruit', 'Fats/Snacks', 'Custom'];
+    const FOOD_CATEGORIES = ['All', 'Indian Veg', 'Street Food', 'Fast Food', 'Veg Protein', 'Breakfast/South', 'Fruits/Snacks', 'Custom'];
     const MEAL_TYPES = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 
     const DEFAULT_FOODS = [
-      // Indian Staples
-      { id: 'fd_roti', name: 'Roti / Chapati (Whole Wheat)', category: 'Indian', unit: 'roti', kcal: 105, protein: 3.5, carbs: 20, fat: 0.8, fiber: 2.8 },
-      { id: 'fd_butter_roti', name: 'Butter / Ghee Roti', category: 'Indian', unit: 'roti', kcal: 145, protein: 3.5, carbs: 20, fat: 5.2, fiber: 2.8 },
-      { id: 'fd_plain_paratha', name: 'Plain Paratha', category: 'Indian', unit: 'paratha', kcal: 210, protein: 4.5, carbs: 30, fat: 8, fiber: 3.2 },
-      { id: 'fd_aloo_paratha', name: 'Aloo Paratha', category: 'Indian', unit: 'paratha', kcal: 290, protein: 6, carbs: 42, fat: 11, fiber: 4.5 },
-      { id: 'fd_white_rice', name: 'Cooked White Rice', category: 'Indian', unit: 'bowl (150g)', kcal: 195, protein: 4, carbs: 43, fat: 0.4, fiber: 0.6 },
-      { id: 'fd_brown_rice', name: 'Cooked Brown Rice', category: 'Indian', unit: 'bowl (150g)', kcal: 170, protein: 3.8, carbs: 35, fat: 1.4, fiber: 2.7 },
-      { id: 'fd_dal', name: 'Dal Tadka / Toor Dal', category: 'Indian', unit: 'bowl (150g)', kcal: 165, protein: 9, carbs: 22, fat: 4.2, fiber: 5.5 },
-      { id: 'fd_moong_dal', name: 'Moong Dal', category: 'Indian', unit: 'bowl (150g)', kcal: 150, protein: 10, carbs: 21, fat: 2.5, fiber: 5.8 },
-      { id: 'fd_rajma', name: 'Rajma / Chole Curry', category: 'Indian', unit: 'bowl (150g)', kcal: 210, protein: 11, carbs: 30, fat: 5, fiber: 8.2 },
-      { id: 'fd_sabzi', name: 'Mixed Veg Sabzi', category: 'Indian', unit: 'bowl (150g)', kcal: 130, protein: 3, carbs: 14, fat: 6.5, fiber: 4.5 },
-      { id: 'fd_poha', name: 'Poha', category: 'Indian', unit: 'bowl (150g)', kcal: 220, protein: 4.5, carbs: 38, fat: 5.5, fiber: 3.2 },
-      { id: 'fd_upma', name: 'Rava Upma', category: 'Indian', unit: 'bowl (150g)', kcal: 210, protein: 5, carbs: 34, fat: 6, fiber: 3 },
-      { id: 'fd_idli', name: 'Idli', category: 'Indian', unit: 'piece', kcal: 60, protein: 2, carbs: 12, fat: 0.3, fiber: 0.8 },
-      { id: 'fd_plain_dosa', name: 'Plain Dosa', category: 'Indian', unit: 'dosa', kcal: 170, protein: 4, carbs: 28, fat: 4.5, fiber: 1.5 },
-      { id: 'fd_masala_dosa', name: 'Masala Dosa', category: 'Indian', unit: 'dosa', kcal: 320, protein: 6.5, carbs: 46, fat: 12, fiber: 4 },
-      { id: 'fd_curd', name: 'Curd / Dahi', category: 'Indian', unit: 'bowl (100g)', kcal: 65, protein: 3.5, carbs: 4.5, fat: 3.5, fiber: 0 },
-      { id: 'fd_sprouts', name: 'Moong Sprouts Salad', category: 'Indian', unit: 'bowl (100g)', kcal: 110, protein: 8, carbs: 16, fat: 1, fiber: 5.2 },
-      { id: 'fd_soya', name: 'Soya Chunks (Dry wt)', category: 'Indian', unit: '50g', kcal: 172, protein: 26, carbs: 16, fat: 0.3, fiber: 6.5 },
-      // High-Protein & Gym Staples
-      { id: 'fd_whey', name: 'Whey Protein Isolate/Conc', category: 'Protein', unit: 'scoop (30g)', kcal: 120, protein: 24, carbs: 2.5, fat: 1.5, fiber: 0 },
-      { id: 'fd_chicken', name: 'Chicken Breast (Cooked)', category: 'Protein', unit: '100g', kcal: 165, protein: 31, carbs: 0, fat: 3.6, fiber: 0 },
-      { id: 'fd_egg_whole', name: 'Whole Boiled Egg', category: 'Protein', unit: 'egg', kcal: 78, protein: 6.3, carbs: 0.6, fat: 5.3, fiber: 0 },
-      { id: 'fd_egg_white', name: 'Egg White', category: 'Protein', unit: 'white', kcal: 17, protein: 3.6, carbs: 0.2, fat: 0.1, fiber: 0 },
-      { id: 'fd_omelette', name: '2-Egg Omelette', category: 'Protein', unit: 'serving', kcal: 190, protein: 13, carbs: 1.2, fat: 14.5, fiber: 0 },
-      { id: 'fd_paneer', name: 'Paneer (Regular)', category: 'Protein', unit: '100g', kcal: 265, protein: 18, carbs: 3, fat: 20, fiber: 0 },
-      { id: 'fd_paneer_lf', name: 'Low-Fat Paneer', category: 'Protein', unit: '100g', kcal: 175, protein: 22, carbs: 4, fat: 7.5, fiber: 0 },
-      { id: 'fd_tofu', name: 'Tofu (Firm)', category: 'Protein', unit: '100g', kcal: 145, protein: 15, carbs: 3, fat: 8, fiber: 2 },
-      { id: 'fd_greek_yogurt', name: 'Greek Yogurt', category: 'Protein', unit: '100g', kcal: 95, protein: 10, carbs: 4, fat: 4, fiber: 0 },
-      { id: 'fd_milk', name: 'Toned Milk', category: 'Protein', unit: 'cup (250ml)', kcal: 150, protein: 7.8, carbs: 12, fat: 7.5, fiber: 0 },
-      { id: 'fd_fish', name: 'Grilled Fish / Salmon', category: 'Protein', unit: '100g', kcal: 205, protein: 22, carbs: 0, fat: 12, fiber: 0 },
-      { id: 'fd_chana', name: 'Roasted Chana', category: 'Protein', unit: '50g', kcal: 180, protein: 10, carbs: 29, fat: 3, fiber: 8 },
-      // Carbs & Fruit
-      { id: 'fd_oats', name: 'Rolled Oats (Dry)', category: 'Carbs/Fruit', unit: '50g', kcal: 190, protein: 6.5, carbs: 33, fat: 3.5, fiber: 5 },
-      { id: 'fd_banana', name: 'Banana (Medium)', category: 'Carbs/Fruit', unit: 'banana', kcal: 105, protein: 1.3, carbs: 27, fat: 0.4, fiber: 3.1 },
-      { id: 'fd_apple', name: 'Apple (Medium)', category: 'Carbs/Fruit', unit: 'apple', kcal: 95, protein: 0.5, carbs: 25, fat: 0.3, fiber: 4.4 },
-      { id: 'fd_bread', name: 'Whole Wheat Bread', category: 'Carbs/Fruit', unit: 'slice', kcal: 75, protein: 3, carbs: 13, fat: 1, fiber: 2 },
-      { id: 'fd_sweet_potato', name: 'Boiled Sweet Potato', category: 'Carbs/Fruit', unit: '100g', kcal: 86, protein: 1.6, carbs: 20, fat: 0.1, fiber: 3 },
-      // Fats & Snacks
-      { id: 'fd_pb', name: 'Peanut Butter (Natural)', category: 'Fats/Snacks', unit: 'tbsp (16g)', kcal: 95, protein: 4, carbs: 3, fat: 8, fiber: 1.5 },
-      { id: 'fd_almonds', name: 'Almonds', category: 'Fats/Snacks', unit: '10 pcs', kcal: 70, protein: 2.5, carbs: 2.5, fat: 6, fiber: 1.5 },
-      { id: 'fd_ghee', name: 'Ghee / Cooking Oil', category: 'Fats/Snacks', unit: 'tsp (5g)', kcal: 45, protein: 0, carbs: 0, fat: 5, fiber: 0 },
-      { id: 'fd_chai', name: 'Milk Chai (with sugar)', category: 'Fats/Snacks', unit: 'cup', kcal: 90, protein: 2.5, carbs: 13, fat: 3, fiber: 0 },
-      { id: 'fd_coffee', name: 'Black Coffee', category: 'Fats/Snacks', unit: 'cup', kcal: 5, protein: 0.3, carbs: 0, fat: 0, fiber: 0 }
+      // Indian Veg Staples & Breads
+      { id: 'fd_roti', name: 'Roti / Chapati (Whole Wheat)', category: 'Indian Veg', unit: 'roti', kcal: 105, protein: 3.5, carbs: 20, fat: 0.8, fiber: 2.8 },
+      { id: 'fd_butter_roti', name: 'Butter / Ghee Roti', category: 'Indian Veg', unit: 'roti', kcal: 145, protein: 3.5, carbs: 20, fat: 5.2, fiber: 2.8 },
+      { id: 'fd_jowar_roti', name: 'Jowar / Bajra Bhakri', category: 'Indian Veg', unit: 'roti', kcal: 120, protein: 3.2, carbs: 24, fat: 1.2, fiber: 3.5 },
+      { id: 'fd_tandoori_roti', name: 'Tandoori Roti', category: 'Indian Veg', unit: 'roti', kcal: 125, protein: 4, carbs: 24, fat: 1, fiber: 2.5 },
+      { id: 'fd_butter_naan', name: 'Butter / Garlic Naan', category: 'Indian Veg', unit: 'naan', kcal: 270, protein: 7, carbs: 44, fat: 7.5, fiber: 2 },
+      { id: 'fd_plain_paratha', name: 'Plain Paratha', category: 'Indian Veg', unit: 'paratha', kcal: 210, protein: 4.5, carbs: 30, fat: 8, fiber: 3.2 },
+      { id: 'fd_aloo_paratha', name: 'Aloo Paratha', category: 'Indian Veg', unit: 'paratha', kcal: 290, protein: 6, carbs: 42, fat: 11, fiber: 4.5 },
+      { id: 'fd_paneer_paratha', name: 'Paneer Paratha', category: 'Indian Veg', unit: 'paratha', kcal: 330, protein: 12, carbs: 36, fat: 15, fiber: 3.5 },
+      { id: 'fd_gobi_paratha', name: 'Gobi / Methi Paratha', category: 'Indian Veg', unit: 'paratha', kcal: 240, protein: 5.5, carbs: 34, fat: 9, fiber: 4.5 },
+      { id: 'fd_thepla', name: 'Methi Thepla', category: 'Indian Veg', unit: 'thepla', kcal: 135, protein: 3.5, carbs: 19, fat: 5, fiber: 2.8 },
+      { id: 'fd_poori', name: 'Poori', category: 'Indian Veg', unit: 'piece', kcal: 130, protein: 2.5, carbs: 15, fat: 6.5, fiber: 1.5 },
+      // Rice & Biryani
+      { id: 'fd_white_rice', name: 'Cooked White Rice', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 195, protein: 4, carbs: 43, fat: 0.4, fiber: 0.6 },
+      { id: 'fd_brown_rice', name: 'Cooked Brown Rice', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 170, protein: 3.8, carbs: 35, fat: 1.4, fiber: 2.7 },
+      { id: 'fd_jeera_rice', name: 'Jeera Rice', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 230, protein: 4, carbs: 42, fat: 5, fiber: 1 },
+      { id: 'fd_khichdi', name: 'Dal Khichdi', category: 'Indian Veg', unit: 'bowl (200g)', kcal: 240, protein: 8.5, carbs: 40, fat: 4.5, fiber: 4.5 },
+      { id: 'fd_veg_pulao', name: 'Veg Pulao', category: 'Indian Veg', unit: 'bowl (200g)', kcal: 290, protein: 6.5, carbs: 48, fat: 8, fiber: 4 },
+      { id: 'fd_veg_biryani', name: 'Veg / Paneer Biryani', category: 'Indian Veg', unit: 'plate (250g)', kcal: 420, protein: 12, carbs: 60, fat: 15, fiber: 4.5 },
+      { id: 'fd_curd_rice', name: 'Curd Rice', category: 'Indian Veg', unit: 'bowl (200g)', kcal: 250, protein: 6.5, carbs: 38, fat: 7.5, fiber: 1 },
+      // Dals, Curries & Sabzis
+      { id: 'fd_dal', name: 'Dal Tadka / Toor Dal', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 165, protein: 9, carbs: 22, fat: 4.2, fiber: 5.5 },
+      { id: 'fd_moong_dal', name: 'Moong Dal', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 150, protein: 10, carbs: 21, fat: 2.5, fiber: 5.8 },
+      { id: 'fd_dal_makhani', name: 'Dal Makhani', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 260, protein: 9.5, carbs: 25, fat: 13.5, fiber: 6.5 },
+      { id: 'fd_rajma', name: 'Rajma Curry', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 210, protein: 11, carbs: 30, fat: 5, fiber: 8.2 },
+      { id: 'fd_chole', name: 'Chole / Chana Masala', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 225, protein: 10.5, carbs: 31, fat: 6.5, fiber: 8.5 },
+      { id: 'fd_kadhi', name: 'Kadhi Pakora', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 195, protein: 6, carbs: 18, fat: 11, fiber: 2.5 },
+      { id: 'fd_palak_paneer', name: 'Palak Paneer', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 245, protein: 13, carbs: 10, fat: 17, fiber: 3.5 },
+      { id: 'fd_paneer_bm', name: 'Paneer Butter Masala / Shahi', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 340, protein: 12, carbs: 14, fat: 26, fiber: 2.2 },
+      { id: 'fd_kadai_paneer', name: 'Kadai / Matar Paneer', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 280, protein: 13.5, carbs: 14, fat: 19, fiber: 3.5 },
+      { id: 'fd_paneer_bhurji', name: 'Paneer Bhurji', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 270, protein: 16, carbs: 8, fat: 19, fiber: 2 },
+      { id: 'fd_sabzi', name: 'Mixed Veg Sabzi', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 130, protein: 3, carbs: 14, fat: 6.5, fiber: 4.5 },
+      { id: 'fd_aloo_gobi', name: 'Aloo Gobi / Aloo Matar', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 165, protein: 4, carbs: 22, fat: 7, fiber: 4.2 },
+      { id: 'fd_bhindi', name: 'Bhindi Masala', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 135, protein: 3, carbs: 13, fat: 8, fiber: 4.8 },
+      { id: 'fd_baingan', name: 'Baingan Bharta', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 125, protein: 2.5, carbs: 14, fat: 6.5, fiber: 5 },
+      { id: 'fd_malai_kofta', name: 'Malai Kofta', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 350, protein: 8, carbs: 22, fat: 25, fiber: 2.5 },
+      { id: 'fd_sambhar', name: 'Sambhar', category: 'Indian Veg', unit: 'bowl (150g)', kcal: 115, protein: 5, carbs: 17, fat: 3, fiber: 4.2 },
+      { id: 'fd_curd', name: 'Curd / Dahi', category: 'Indian Veg', unit: 'bowl (100g)', kcal: 65, protein: 3.5, carbs: 4.5, fat: 3.5, fiber: 0 },
+      { id: 'fd_raita', name: 'Boondi / Veg Raita', category: 'Indian Veg', unit: 'bowl (100g)', kcal: 95, protein: 3.8, carbs: 8, fat: 5.2, fiber: 0.8 },
+      { id: 'fd_chaas', name: 'Buttermilk / Chaas', category: 'Indian Veg', unit: 'glass (250ml)', kcal: 55, protein: 2.5, carbs: 5, fat: 2.5, fiber: 0 },
+      { id: 'fd_lassi', name: 'Sweet Lassi', category: 'Indian Veg', unit: 'glass (250ml)', kcal: 220, protein: 6.5, carbs: 32, fat: 7, fiber: 0 },
+      // Breakfast & South Indian
+      { id: 'fd_poha', name: 'Kanda / Batata Poha', category: 'Breakfast/South', unit: 'bowl (150g)', kcal: 220, protein: 4.5, carbs: 38, fat: 5.5, fiber: 3.2 },
+      { id: 'fd_upma', name: 'Rava Upma', category: 'Breakfast/South', unit: 'bowl (150g)', kcal: 210, protein: 5, carbs: 34, fat: 6, fiber: 3 },
+      { id: 'fd_idli', name: 'Idli', category: 'Breakfast/South', unit: 'piece', kcal: 60, protein: 2, carbs: 12, fat: 0.3, fiber: 0.8 },
+      { id: 'fd_medu_vada', name: 'Medu Vada', category: 'Breakfast/South', unit: 'piece', kcal: 155, protein: 4.5, carbs: 16, fat: 8.2, fiber: 2.2 },
+      { id: 'fd_plain_dosa', name: 'Plain Dosa', category: 'Breakfast/South', unit: 'dosa', kcal: 170, protein: 4, carbs: 28, fat: 4.5, fiber: 1.5 },
+      { id: 'fd_masala_dosa', name: 'Masala Dosa', category: 'Breakfast/South', unit: 'dosa', kcal: 320, protein: 6.5, carbs: 46, fat: 12, fiber: 4 },
+      { id: 'fd_uttapam', name: 'Onion / Veg Uttapam', category: 'Breakfast/South', unit: 'piece', kcal: 230, protein: 6, carbs: 36, fat: 6.5, fiber: 3 },
+      { id: 'fd_dhokla', name: 'Khaman Dhokla', category: 'Breakfast/South', unit: '2 pcs (100g)', kcal: 160, protein: 5.5, carbs: 24, fat: 4.5, fiber: 2.8 },
+      { id: 'fd_besan_chilla', name: 'Besan / Moong Dal Chilla', category: 'Breakfast/South', unit: 'chilla', kcal: 145, protein: 7, carbs: 18, fat: 4.8, fiber: 3.8 },
+      { id: 'fd_oats', name: 'Rolled Oats (Dry)', category: 'Breakfast/South', unit: '50g', kcal: 190, protein: 6.5, carbs: 33, fat: 3.5, fiber: 5 },
+      { id: 'fd_bread', name: 'Whole Wheat Bread', category: 'Breakfast/South', unit: 'slice', kcal: 75, protein: 3, carbs: 13, fat: 1, fiber: 2 },
+      // Street Food (Indian Veg)
+      { id: 'fd_vada_pav', name: 'Vada Pav', category: 'Street Food', unit: 'piece', kcal: 290, protein: 6, carbs: 38, fat: 12.5, fiber: 3 },
+      { id: 'fd_pav_bhaji', name: 'Pav Bhaji (with 2 Butter Pav)', category: 'Street Food', unit: 'plate', kcal: 520, protein: 11, carbs: 68, fat: 22, fiber: 7 },
+      { id: 'fd_pani_puri', name: 'Pani Puri / Golgappa', category: 'Street Food', unit: '6 pcs', kcal: 190, protein: 4, carbs: 32, fat: 5, fiber: 3.5 },
+      { id: 'fd_sev_puri', name: 'Sev Puri', category: 'Street Food', unit: '6 pcs', kcal: 280, protein: 6, carbs: 36, fat: 12, fiber: 4 },
+      { id: 'fd_bhel_puri', name: 'Bhel Puri', category: 'Street Food', unit: 'plate', kcal: 240, protein: 6, carbs: 38, fat: 7, fiber: 4.5 },
+      { id: 'fd_dahi_puri', name: 'Dahi Puri / Dahi Bhalla', category: 'Street Food', unit: 'plate', kcal: 270, protein: 7, carbs: 35, fat: 11, fiber: 3 },
+      { id: 'fd_samosa', name: 'Samosa', category: 'Street Food', unit: 'piece', kcal: 260, protein: 5, carbs: 30, fat: 13, fiber: 2.5 },
+      { id: 'fd_kachori', name: 'Dal / Pyaaz Kachori', category: 'Street Food', unit: 'piece', kcal: 240, protein: 5, carbs: 26, fat: 13, fiber: 2 },
+      { id: 'fd_aloo_tikki', name: 'Aloo Tikki Chaat', category: 'Street Food', unit: 'plate', kcal: 340, protein: 7, carbs: 44, fat: 15, fiber: 4.5 },
+      { id: 'fd_chole_bhature', name: 'Chole Bhature (2 Bhature)', category: 'Street Food', unit: 'plate', kcal: 650, protein: 16, carbs: 78, fat: 30, fiber: 9 },
+      { id: 'fd_misal_pav', name: 'Misal Pav (with 2 Pav)', category: 'Street Food', unit: 'plate', kcal: 460, protein: 15, carbs: 58, fat: 18, fiber: 8 },
+      { id: 'fd_dabeli', name: 'Kutchi Dabeli', category: 'Street Food', unit: 'piece', kcal: 250, protein: 5, carbs: 36, fat: 9.5, fiber: 3 },
+      { id: 'fd_veg_momos', name: 'Veg Momos (Steamed)', category: 'Street Food', unit: '6 pcs', kcal: 220, protein: 7, carbs: 36, fat: 5, fiber: 3 },
+      { id: 'fd_fried_momos', name: 'Veg Momos (Fried)', category: 'Street Food', unit: '6 pcs', kcal: 340, protein: 7, carbs: 38, fat: 18, fiber: 3 },
+      { id: 'fd_paneer_momos', name: 'Paneer Momos (Steamed)', category: 'Street Food', unit: '6 pcs', kcal: 280, protein: 12, carbs: 32, fat: 11, fiber: 2.5 },
+      { id: 'fd_chowmein', name: 'Veg Chowmein / Hakka Noodles', category: 'Street Food', unit: 'plate', kcal: 380, protein: 9, carbs: 56, fat: 13, fiber: 4 },
+      { id: 'fd_manchurian', name: 'Veg Manchurian', category: 'Street Food', unit: 'bowl', kcal: 310, protein: 7, carbs: 36, fat: 15, fiber: 3.5 },
+      { id: 'fd_veg_frankie', name: 'Veg Frankie / Kathi Roll', category: 'Street Food', unit: 'roll', kcal: 340, protein: 9, carbs: 45, fat: 14, fiber: 4 },
+      { id: 'fd_paneer_roll', name: 'Paneer Tikka Roll / Frankie', category: 'Street Food', unit: 'roll', kcal: 410, protein: 16, carbs: 44, fat: 19, fiber: 3.5 },
+      { id: 'fd_veg_sandwich', name: 'Grilled Veg Sandwich', category: 'Street Food', unit: 'sandwich', kcal: 280, protein: 8, carbs: 36, fat: 11, fiber: 3.5 },
+      { id: 'fd_cheese_sandwich', name: 'Cheese Toast / Masala Sandwich', category: 'Street Food', unit: 'sandwich', kcal: 360, protein: 12, carbs: 35, fat: 19, fiber: 2.5 },
+      { id: 'fd_masala_corn', name: 'Butter Masala Sweet Corn', category: 'Street Food', unit: 'cup', kcal: 150, protein: 4.5, carbs: 27, fat: 3.5, fiber: 3.5 },
+      { id: 'fd_pakora', name: 'Onion / Mix Pakora (Bhajjiya)', category: 'Street Food', unit: '5 pcs (100g)', kcal: 260, protein: 6, carbs: 24, fat: 16, fiber: 3 },
+      { id: 'fd_jalebi', name: 'Jalebi', category: 'Street Food', unit: '2 pcs', kcal: 220, protein: 2, carbs: 36, fat: 8, fiber: 0.5 },
+      { id: 'fd_gulab_jamun', name: 'Gulab Jamun', category: 'Street Food', unit: 'piece', kcal: 175, protein: 2.5, carbs: 26, fat: 7, fiber: 0.3 },
+      // Fast Food (Burgers, Pizza, Fries, Pasta & Drinks)
+      { id: 'fd_veg_burger', name: 'Veg / Aloo Tikki Burger', category: 'Fast Food', unit: 'burger', kcal: 350, protein: 9, carbs: 45, fat: 15, fiber: 3.5 },
+      { id: 'fd_paneer_burger', name: 'Spicy Paneer Burger', category: 'Fast Food', unit: 'burger', kcal: 460, protein: 18, carbs: 46, fat: 22, fiber: 3 },
+      { id: 'fd_cheese_burger', name: 'Double Cheese Veg Burger', category: 'Fast Food', unit: 'burger', kcal: 540, protein: 18, carbs: 48, fat: 30, fiber: 3 },
+      { id: 'fd_pizza_margherita', name: 'Margherita Pizza', category: 'Fast Food', unit: 'slice', kcal: 240, protein: 9, carbs: 28, fat: 10, fiber: 1.5 },
+      { id: 'fd_pizza_veg', name: 'Farmhouse / Veg Loaded Pizza', category: 'Fast Food', unit: 'slice', kcal: 275, protein: 10, carbs: 30, fat: 12.5, fiber: 2.2 },
+      { id: 'fd_pizza_paneer', name: 'Peppy Paneer Pizza', category: 'Fast Food', unit: 'slice', kcal: 300, protein: 13, carbs: 30, fat: 14, fiber: 2 },
+      { id: 'fd_garlic_bread', name: 'Cheese Garlic Bread', category: 'Fast Food', unit: '2 pcs', kcal: 210, protein: 5, carbs: 26, fat: 9.5, fiber: 1.2 },
+      { id: 'fd_fries', name: 'French Fries (Medium)', category: 'Fast Food', unit: 'serving', kcal: 320, protein: 4, carbs: 42, fat: 15, fiber: 3.8 },
+      { id: 'fd_white_pasta', name: 'White Sauce Alfredo Pasta', category: 'Fast Food', unit: 'bowl', kcal: 430, protein: 12, carbs: 52, fat: 19, fiber: 3 },
+      { id: 'fd_red_pasta', name: 'Red Sauce Arrabbiata Pasta', category: 'Fast Food', unit: 'bowl', kcal: 330, protein: 10, carbs: 54, fat: 8, fiber: 4.5 },
+      { id: 'fd_nachos', name: 'Veg Nachos with Cheese Dip', category: 'Fast Food', unit: 'serving', kcal: 360, protein: 8, carbs: 42, fat: 18, fiber: 4 },
+      { id: 'fd_veg_wrap', name: 'Veg Sub / Tortilla Wrap', category: 'Fast Food', unit: 'wrap', kcal: 340, protein: 11, carbs: 44, fat: 13, fiber: 4.5 },
+      { id: 'fd_cold_coffee', name: 'Cold Coffee / Frappe', category: 'Fast Food', unit: 'glass', kcal: 240, protein: 6, carbs: 34, fat: 9, fiber: 0 },
+      { id: 'fd_milkshake', name: 'Chocolate / Oreo Milkshake', category: 'Fast Food', unit: 'glass', kcal: 320, protein: 8, carbs: 48, fat: 11, fiber: 1 },
+      { id: 'fd_ice_cream', name: 'Ice Cream Scoop', category: 'Fast Food', unit: 'scoop', kcal: 150, protein: 2.5, carbs: 18, fat: 8, fiber: 0 },
+      { id: 'fd_cola', name: 'Soft Drink / Cola (300ml)', category: 'Fast Food', unit: 'can', kcal: 130, protein: 0, carbs: 34, fat: 0, fiber: 0 },
+      // High-Protein Veg Gym Staples
+      { id: 'fd_whey', name: 'Whey Protein Isolate / Conc', category: 'Veg Protein', unit: 'scoop (30g)', kcal: 120, protein: 24, carbs: 2.5, fat: 1.5, fiber: 0 },
+      { id: 'fd_paneer', name: 'Paneer (Regular)', category: 'Veg Protein', unit: '100g', kcal: 265, protein: 18, carbs: 3, fat: 20, fiber: 0 },
+      { id: 'fd_paneer_lf', name: 'Low-Fat Paneer', category: 'Veg Protein', unit: '100g', kcal: 175, protein: 22, carbs: 4, fat: 7.5, fiber: 0 },
+      { id: 'fd_paneer_tikka', name: 'Paneer Tikka (Grilled)', category: 'Veg Protein', unit: '6 pcs (150g)', kcal: 295, protein: 21, carbs: 8, fat: 20, fiber: 1.5 },
+      { id: 'fd_soya', name: 'Soya Chunks (Dry wt)', category: 'Veg Protein', unit: '50g', kcal: 172, protein: 26, carbs: 16, fat: 0.3, fiber: 6.5 },
+      { id: 'fd_tofu', name: 'Tofu (Firm)', category: 'Veg Protein', unit: '100g', kcal: 145, protein: 15, carbs: 3, fat: 8, fiber: 2 },
+      { id: 'fd_greek_yogurt', name: 'Greek Yogurt', category: 'Veg Protein', unit: '100g', kcal: 95, protein: 10, carbs: 4, fat: 4, fiber: 0 },
+      { id: 'fd_milk', name: 'Toned Milk', category: 'Veg Protein', unit: 'cup (250ml)', kcal: 150, protein: 7.8, carbs: 12, fat: 7.5, fiber: 0 },
+      { id: 'fd_sprouts', name: 'Moong Sprouts Salad', category: 'Veg Protein', unit: 'bowl (100g)', kcal: 110, protein: 8, carbs: 16, fat: 1, fiber: 5.2 },
+      { id: 'fd_chana', name: 'Roasted Chana', category: 'Veg Protein', unit: '50g', kcal: 180, protein: 10, carbs: 29, fat: 3, fiber: 8 },
+      // Fruits, Fats & Everyday Snacks
+      { id: 'fd_banana', name: 'Banana (Medium)', category: 'Fruits/Snacks', unit: 'banana', kcal: 105, protein: 1.3, carbs: 27, fat: 0.4, fiber: 3.1 },
+      { id: 'fd_apple', name: 'Apple (Medium)', category: 'Fruits/Snacks', unit: 'apple', kcal: 95, protein: 0.5, carbs: 25, fat: 0.3, fiber: 4.4 },
+      { id: 'fd_sweet_potato', name: 'Boiled Sweet Potato', category: 'Fruits/Snacks', unit: '100g', kcal: 86, protein: 1.6, carbs: 20, fat: 0.1, fiber: 3 },
+      { id: 'fd_makhana', name: 'Roasted Makhana (Fox Nuts)', category: 'Fruits/Snacks', unit: '30g bowl', kcal: 105, protein: 3, carbs: 23, fat: 0.3, fiber: 2.2 },
+      { id: 'fd_pb', name: 'Peanut Butter (Natural)', category: 'Fruits/Snacks', unit: 'tbsp (16g)', kcal: 95, protein: 4, carbs: 3, fat: 8, fiber: 1.5 },
+      { id: 'fd_almonds', name: 'Almonds', category: 'Fruits/Snacks', unit: '10 pcs', kcal: 70, protein: 2.5, carbs: 2.5, fat: 6, fiber: 1.5 },
+      { id: 'fd_ghee', name: 'Ghee / Cooking Oil', category: 'Fruits/Snacks', unit: 'tsp (5g)', kcal: 45, protein: 0, carbs: 0, fat: 5, fiber: 0 },
+      { id: 'fd_chai', name: 'Milk Chai (with sugar)', category: 'Fruits/Snacks', unit: 'cup', kcal: 90, protein: 2.5, carbs: 13, fat: 3, fiber: 0 },
+      { id: 'fd_coffee', name: 'Black Coffee', category: 'Fruits/Snacks', unit: 'cup', kcal: 5, protein: 0.3, carbs: 0, fat: 0, fiber: 0 }
     ];
 
     const DEFAULT_STATE = {
@@ -439,7 +605,7 @@
         defaultRest: 90,
         soundEnabled: true,
         showRpe: false,
-        weeklyGoal: 4
+        weeklyGoal: 7
       },
       nutritionGoals: {
         maintenanceKcal: 2400,
@@ -478,6 +644,8 @@
     let historySearchQuery = '';
     let historyOnlyPRs = false;
     let dietSelectedDateKey = null; // initialized on demand to today
+    let selectedScheduleDay = (new Date().getDay() + 6) % 7; // 0=Mon..6=Sun
+    let progressSubTab = 'overview'; // 'overview' | 'charts' | 'workouts'
 
     let chartInstances = {};
     let audioCtx = null;
@@ -485,6 +653,29 @@
     // =========================================================================
     // STORAGE & HELPERS
     // =========================================================================
+    function mergeDefaultExercises(saved) {
+      if (!Array.isArray(saved) || !saved.length) return structuredClone(DEFAULT_EXERCISES);
+      const existingIds = new Set(saved.map(e => e.id));
+      const missing = DEFAULT_EXERCISES.filter(e => !existingIds.has(e.id));
+      return [...saved, ...structuredClone(missing)];
+    }
+
+    function upgradeToCutSchedule(saved) {
+      if (!Array.isArray(saved) || !saved.length) return structuredClone(DEFAULT_ROUTINES);
+      const hasScheduled = saved.some(r => typeof r.dayIndex === 'number');
+      if (hasScheduled) return saved;
+      // Preserve any custom user routines while installing the 7-day cut plan
+      const custom = saved.filter(r => !['rt_push', 'rt_pull', 'rt_legs'].includes(r.id));
+      return [...structuredClone(DEFAULT_ROUTINES), ...custom];
+    }
+
+    function mergeDefaultFoods(savedFoods) {
+      const customOnly = Array.isArray(savedFoods)
+        ? savedFoods.filter(f => f && f.category === 'Custom')
+        : [];
+      return [...customOnly, ...structuredClone(DEFAULT_FOODS)];
+    }
+
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_KEY);
@@ -492,13 +683,13 @@
         const parsed = JSON.parse(raw);
         return {
           settings: { ...DEFAULT_STATE.settings, ...(parsed.settings || {}) },
-          exercises: Array.isArray(parsed.exercises) && parsed.exercises.length ? parsed.exercises : structuredClone(DEFAULT_EXERCISES),
-          routines: Array.isArray(parsed.routines) ? parsed.routines : structuredClone(DEFAULT_ROUTINES),
+          exercises: mergeDefaultExercises(parsed.exercises),
+          routines: upgradeToCutSchedule(parsed.routines),
           workouts: Array.isArray(parsed.workouts) ? parsed.workouts : [],
           nutritionGoals: { ...DEFAULT_STATE.nutritionGoals, ...(parsed.nutritionGoals || {}) },
           bodyLogs: Array.isArray(parsed.bodyLogs) ? parsed.bodyLogs : [],
           exerciseNotes: parsed.exerciseNotes && typeof parsed.exerciseNotes === 'object' ? parsed.exerciseNotes : {},
-          foods: Array.isArray(parsed.foods) && parsed.foods.length ? parsed.foods : structuredClone(DEFAULT_FOODS),
+          foods: mergeDefaultFoods(parsed.foods),
           foodLogs: Array.isArray(parsed.foodLogs) ? parsed.foodLogs : [],
           waterLogs: parsed.waterLogs && typeof parsed.waterLogs === 'object' ? parsed.waterLogs : {},
           activeWorkout: parsed.activeWorkout || null
@@ -801,7 +992,8 @@
 
       if (currentTab === 'workout') {
         titleEl.textContent = 'Workout';
-        subEl.textContent = `${state.routines.length} routines · ${state.workouts.length} logged`;
+        const todayIdxHdr = (new Date().getDay() + 6) % 7;
+        subEl.textContent = todayIdxHdr < 5 ? '5-Day Gym + 2-Day Home Cut Plan · Gym Day' : '5-Day Gym + 2-Day Home Cut Plan · Home Day';
         renderWorkoutTab(main);
       } else if (currentTab === 'diet') {
         if (!dietSelectedDateKey) dietSelectedDateKey = toDateKey(Date.now());
@@ -844,11 +1036,17 @@
     function renderWorkoutTab(container) {
       const weekDays = getCurrentWeekDaysTrained();
       const weeklyCount = weekDays.size;
-      const goal = state.settings.weeklyGoal || 4;
+      const goal = state.settings.weeklyGoal || 7;
       const streak = getWeeklyStreak();
       const totalVolKg = state.workouts.reduce((sum, w) => sum + (w.totalVolume || 0), 0);
       const dayLabels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+      const fullDayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
       const todayIdx = (new Date().getDay() + 6) % 7;
+      const activeDay = typeof selectedScheduleDay === 'number' ? selectedScheduleDay : todayIdx;
+
+      const todayRoutine = state.routines.find(r => r.dayIndex === activeDay) || state.routines[activeDay % Math.max(1, state.routines.length)];
+      const isHomeDay = activeDay >= 5 || (todayRoutine && todayRoutine.location === 'Home');
+      const isTodaySelected = activeDay === todayIdx;
 
       container.innerHTML = `
         <!-- Quick Stats Strip -->
@@ -856,7 +1054,7 @@
           <div class="app-card rounded-2xl p-3 text-center">
             <div class="text-[10px] uppercase tracking-wider text-muted font-medium">This Week</div>
             <div class="text-lg font-bold tabular mt-0.5 text-brand">${weeklyCount}<span class="text-xs text-muted font-medium">/${goal}</span></div>
-            <div class="text-[10px] text-muted">goal</div>
+            <div class="text-[10px] text-muted">5 gym + 2 home</div>
           </div>
           <div class="app-card rounded-2xl p-3 text-center">
             <div class="text-[10px] uppercase tracking-wider text-muted font-medium">Streak</div>
@@ -870,103 +1068,303 @@
           </div>
         </div>
 
-        <!-- Weekly Consistency Strip -->
-        <div class="app-card rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2">
-          <div class="grid grid-cols-7 gap-1.5 flex-1">
+        <!-- Tappable 7-Day Cut Schedule Strip -->
+        <div class="app-card rounded-2xl px-3 py-3 space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-[11px] font-semibold text-muted uppercase tracking-wider">Cut Split · Tap a Day</span>
+            ${!isTodaySelected ? `<button id="btnJumpTodayDay" type="button" class="text-[11px] font-semibold text-brand">Back to Today</button>` : `<span class="text-[11px] font-semibold text-brand">Today: ${fullDayNames[todayIdx]}</span>`}
+          </div>
+          <div class="grid grid-cols-7 gap-1">
             ${dayLabels.map((lbl, idx) => {
               const trained = weekDays.has(idx);
-              const isToday = idx === todayIdx;
+              const isSelected = idx === activeDay;
+              const isHome = idx >= 5;
               return `
-                <div class="flex flex-col items-center gap-1">
-                  <span class="text-[10px] font-semibold ${isToday ? 'text-brand' : 'text-muted'}">${lbl}</span>
-                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition ${trained ? 'bg-brand text-white shadow-sm shadow-blue-900/40' : isToday ? 'border border-brand text-brand' : 'bg-white/5 text-muted'}">
-                    ${trained ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : ''}
+                <button type="button" data-select-day="${idx}" class="flex flex-col items-center gap-1 py-1.5 rounded-xl transition ${isSelected ? 'bg-brand-soft ring-1 ring-brand' : 'hover:bg-white/5'}">
+                  <span class="text-[10px] font-bold ${isSelected ? 'text-brand' : 'text-muted'}">${lbl}</span>
+                  <div class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-bold transition ${
+                    trained ? 'bg-success text-black' :
+                    isSelected ? 'bg-brand text-white' :
+                    isHome ? 'bg-white/10 text-success' : 'bg-white/5 text-muted'
+                  }">
+                    ${trained ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>' : (isHome ? 'H' : idx + 1)}
                   </div>
-                </div>
+                </button>
               `;
             }).join('')}
           </div>
         </div>
 
-        <!-- Quick Start Button -->
-        <section class="space-y-2.5">
-          <h2 class="text-sm font-semibold text-muted uppercase tracking-wider">Quick Start</h2>
-          <button id="btnStartEmpty" type="button" class="w-full app-card rounded-2xl p-4 flex items-center justify-between hover:border-brand active:scale-[0.99] transition">
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-brand text-white flex items-center justify-center shadow-md shadow-blue-900/30">
-                <i data-lucide="plus" class="w-6 h-6"></i>
-              </div>
-              <div class="text-left">
-                <div class="font-bold text-base">Start Empty Workout</div>
-                <div class="text-xs text-muted">Log sets freely with rest timer</div>
-              </div>
-            </div>
-            <i data-lucide="chevron-right" class="w-5 h-5 text-muted"></i>
-          </button>
-        </section>
-
-        <!-- Routines Section -->
+        <!-- ONLY Today's / Selected Day's Cut Routine -->
         <section class="space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-muted uppercase tracking-wider">Routines</h2>
-            <button id="btnNewRoutine" type="button" class="text-xs font-semibold text-brand flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-brand-soft active:scale-95 transition">
-              <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
-              <span>New Routine</span>
+            <h2 class="text-sm font-semibold text-muted uppercase tracking-wider">${isTodaySelected ? "Today's Workout" : `${fullDayNames[activeDay]}'s Workout`}</h2>
+            <button id="btnNewRoutine" type="button" class="text-xs font-semibold text-brand flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-soft active:scale-95 transition">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Custom</span>
             </button>
           </div>
 
           <div id="routinesList" class="space-y-3">
-            ${state.routines.length === 0 ? `
+            ${!todayRoutine ? `
               <div class="app-card rounded-2xl p-6 text-center space-y-2">
                 <i data-lucide="clipboard-list" class="w-8 h-8 text-muted mx-auto"></i>
-                <p class="text-sm text-muted">No routines saved yet. Tap <strong>New Routine</strong> to build one.</p>
+                <p class="text-sm text-muted">No routine assigned for this day.</p>
               </div>
-            ` : state.routines.map(rt => {
-              const exNames = rt.exercises.map(e => getExerciseById(e.exerciseId).name).slice(0, 4).join(', ');
-              const extra = rt.exercises.length > 4 ? ` +${rt.exercises.length - 4} more` : '';
-              const totalSets = rt.exercises.reduce((a, e) => a + (e.sets ? e.sets.length : 0), 0);
+            ` : (() => {
+              const totalSets = todayRoutine.exercises.reduce((a, e) => a + (e.sets ? e.sets.length : 0), 0);
+              const plannedVolKg = todayRoutine.exercises.reduce((sum, ex) => {
+                return sum + (ex.sets || []).reduce((s2, st) => s2 + (Number(st.weight) || 0) * (Number(st.reps) || 0), 0);
+              }, 0);
+              const u = unitLabel();
+
               return `
-                <div class="app-card rounded-2xl p-4 space-y-3">
+                <div class="app-card rounded-2xl p-4 space-y-3.5 border-brand/40">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 rounded-full flex-shrink-0" style="background-color: ${escapeHtml(rt.color || '#1F8BFF')};"></span>
-                        <h3 class="font-bold text-base truncate">${escapeHtml(rt.name)}</h3>
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${isHomeDay ? 'bg-success/20 text-success' : 'bg-brand-soft text-brand'}">
+                          ${isHomeDay ? 'Home Workout' : 'Gym · Cut Phase'}
+                        </span>
+                        ${todayRoutine.estBurnKcal ? `<span class="text-[10px] font-semibold text-warn flex items-center gap-0.5"><i data-lucide="flame" class="w-3 h-3"></i>~${todayRoutine.estBurnKcal} kcal</span>` : ''}
                       </div>
-                      <p class="text-xs text-muted mt-1 leading-relaxed line-clamp-2">${escapeHtml(exNames)}${escapeHtml(extra)}</p>
-                      <div class="text-[11px] text-muted mt-1.5 tabular">${rt.exercises.length} exercises · ${totalSets} sets</div>
+                      <h3 class="font-bold text-lg mt-1.5 leading-snug">${escapeHtml(todayRoutine.name)}</h3>
+                      ${todayRoutine.focus ? `<p class="text-xs text-muted mt-0.5">${escapeHtml(todayRoutine.focus)}</p>` : ''}
                     </div>
                     <div class="flex items-center gap-1 flex-shrink-0">
-                      <button type="button" data-edit-routine="${rt.id}" class="p-1.5 rounded-lg text-muted hover:text-brand hover:bg-white/5 transition" title="Edit Routine">
+                      ${!isHomeDay ? `
+                        <button id="btnAdjustWeights" type="button" data-adjust-weights="${todayRoutine.id}" class="px-2.5 py-1.5 rounded-xl bg-brand-soft text-brand text-[11px] font-bold flex items-center gap-1 active:scale-95 transition" title="Edit Target Weights">
+                          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                          <span>Weights</span>
+                        </button>
+                      ` : ''}
+                      <button type="button" data-edit-routine="${todayRoutine.id}" class="p-2 rounded-xl bg-white/5 text-muted hover:text-brand transition" title="Edit Routine">
                         <i data-lucide="pencil" class="w-4 h-4"></i>
-                      </button>
-                      <button type="button" data-delete-routine="${rt.id}" class="p-1.5 rounded-lg text-muted hover:text-danger hover:bg-white/5 transition" title="Delete Routine">
-                        <i data-lucide="trash-2" class="w-4 h-4"></i>
                       </button>
                     </div>
                   </div>
-                  <button type="button" data-start-routine="${rt.id}" class="w-full py-2.5 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm active:scale-[0.99] transition flex items-center justify-center gap-1.5">
+
+                  <!-- Today's Exercise + Exact Target Weights Preview -->
+                  <div class="divide-y divide-subtle/50 border-y border-subtle/60">
+                    ${todayRoutine.exercises.map((ex, i) => {
+                      const info = getExerciseById(ex.exerciseId);
+                      const warmups = ex.sets.filter(s => s.type === 'W');
+                      const drops = ex.sets.filter(s => s.type === 'D');
+                      const workSets = ex.sets.filter(s => (s.type || 'N') === 'N');
+                      const mainSet = workSets[0] || ex.sets[0] || { reps: 10, weight: 0 };
+                      const workWeight = Number(mainSet.weight) || 0;
+                      const isTimedMin = info.id === 'ex_treadmill' || info.id === 'ex_mobility';
+                      const isPlank = info.id === 'ex_plank';
+
+                      let weightPill = '';
+                      if (isTimedMin) {
+                        weightPill = `<span class="text-xs font-bold text-success tabular">${mainSet.reps} min</span>`;
+                      } else if (workWeight > 0) {
+                        const dispW = convertWeightDisplay(workWeight);
+                        const perDbNote = info.equipment === 'Dumbbell' ? ' ea' : '';
+                        const prefix = isPlank ? '+' : '';
+                        weightPill = `<button type="button" data-preview-plate="${dispW}" class="px-2 py-0.5 rounded-lg bg-brand-soft text-brand text-xs font-bold tabular hover:bg-brand hover:text-white transition" title="Tap for plate breakdown">${prefix}${dispW} ${u}${perDbNote}</button>`;
+                      } else {
+                        weightPill = `<span class="px-2 py-0.5 rounded-lg bg-white/10 text-xs font-semibold text-muted">Bodyweight</span>`;
+                      }
+
+                      const setDesc = isTimedMin
+                        ? (info.id === 'ex_treadmill' ? 'Incline 10% · 4.5 km/h' : 'Brisk walk + stretch')
+                        : `${workSets.length || ex.sets.length} × ${mainSet.reps}${isPlank ? 's' : ' reps'}`;
+
+                      const extras = [];
+                      if (warmups.length && Number(warmups[0].weight) > 0) {
+                        extras.push(`Warmup: ${convertWeightDisplay(warmups[0].weight)} ${u} × ${warmups[0].reps}`);
+                      }
+                      if (drops.length && Number(drops[0].weight) > 0) {
+                        extras.push(`Drop: ${convertWeightDisplay(drops[0].weight)} ${u} × ${drops[0].reps}`);
+                      }
+
+                      return `
+                        <div class="py-2.5 flex items-center justify-between gap-2">
+                          <div class="flex items-start gap-2 min-w-0 flex-1">
+                            <span class="w-5 h-5 rounded-md bg-white/5 text-[10px] font-bold text-muted flex items-center justify-center flex-shrink-0 mt-0.5">${i + 1}</span>
+                            <div class="min-w-0">
+                              <div class="text-xs font-semibold truncate">${escapeHtml(info.name)}</div>
+                              <div class="text-[11px] text-muted tabular mt-0.5">${setDesc}${extras.length ? ` · <span class="text-warn">${extras.join(' · ')}</span>` : ''}</div>
+                            </div>
+                          </div>
+                          <div class="flex-shrink-0 text-right">
+                            ${weightPill}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="flex items-center justify-between text-[11px] text-muted px-0.5 tabular">
+                    <span>${todayRoutine.exercises.length} exercises · ${totalSets} sets</span>
+                    <span>${plannedVolKg > 0 ? `Target Vol: ${formatNumber(convertWeightDisplay(plannedVolKg))} ${u}` : 'Bodyweight / Conditioning'}</span>
+                  </div>
+
+                  <button type="button" data-start-routine="${todayRoutine.id}" class="w-full py-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-sm active:scale-[0.99] transition flex items-center justify-center gap-2 shadow-md shadow-blue-900/30">
                     <i data-lucide="play" class="w-4 h-4"></i>
-                    <span>Start Routine</span>
+                    <span>${isTodaySelected ? "Start Today's Workout" : `Start ${fullDayNames[activeDay]}'s Workout`}</span>
                   </button>
                 </div>
               `;
-            }).join('')}
+            })()}
           </div>
         </section>
+
+        <!-- Compact Quick Empty Workout Fallback -->
+        <button id="btnStartEmpty" type="button" class="w-full app-card rounded-2xl px-4 py-3 flex items-center justify-between hover:border-brand active:scale-[0.99] transition">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-xl bg-white/10 text-brand flex items-center justify-center">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+            </div>
+            <div class="text-left">
+              <div class="font-semibold text-sm">Start Empty Workout</div>
+              <div class="text-[11px] text-muted">Log an off-plan session anytime</div>
+            </div>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted"></i>
+        </button>
       `;
 
       document.getElementById('btnStartEmpty').addEventListener('click', () => startWorkout(null));
       document.getElementById('btnNewRoutine').addEventListener('click', () => openRoutineEditor(null));
+      container.querySelector('#btnJumpTodayDay')?.addEventListener('click', () => {
+        selectedScheduleDay = todayIdx;
+        renderCurrentTab();
+      });
+      container.querySelectorAll('[data-select-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedScheduleDay = Number(btn.dataset.selectDay);
+          renderCurrentTab();
+        });
+      });
       container.querySelectorAll('[data-start-routine]').forEach(btn => {
         btn.addEventListener('click', () => startWorkout(btn.dataset.startRoutine));
       });
       container.querySelectorAll('[data-edit-routine]').forEach(btn => {
         btn.addEventListener('click', () => openRoutineEditor(btn.dataset.editRoutine));
       });
-      container.querySelectorAll('[data-delete-routine]').forEach(btn => {
-        btn.addEventListener('click', () => confirmDeleteRoutine(btn.dataset.deleteRoutine));
+      container.querySelectorAll('[data-adjust-weights]').forEach(btn => {
+        btn.addEventListener('click', () => openAdjustWeightsModal(btn.dataset.adjustWeights));
       });
+      container.querySelectorAll('[data-preview-plate]').forEach(btn => {
+        btn.addEventListener('click', () => openPlateCalculator(Number(btn.dataset.previewPlate)));
+      });
+    }
+
+    function openAdjustWeightsModal(routineId) {
+      const rt = state.routines.find(r => r.id === routineId);
+      if (!rt) return;
+      const draft = structuredClone(rt);
+
+      function render(body) {
+        const u = unitLabel();
+        const step = state.settings.unit === 'lb' ? 5 : 2.5;
+
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs text-muted">Set working weight for every lift (${u})</span>
+            </div>
+
+            <!-- Quick Global Intensity Scaler -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-scale-all="0.9" class="py-2 rounded-xl app-card hover:border-warn text-xs font-bold text-warn">-10% Deload</button>
+              <button type="button" data-scale-all="1.025" class="py-2 rounded-xl app-card hover:border-success text-xs font-bold text-success">+2.5% Overload</button>
+              <button type="button" data-scale-all="1.05" class="py-2 rounded-xl app-card hover:border-brand text-xs font-bold text-brand">+5% Heavy</button>
+            </div>
+
+            <div class="space-y-2.5">
+              ${draft.exercises.map((ex, idx) => {
+                const info = getExerciseById(ex.exerciseId);
+                const workSet = ex.sets.find(s => (s.type || 'N') === 'N') || ex.sets[0];
+                const wDisp = convertWeightDisplay(workSet ? workSet.weight : 0);
+                const isTimed = info.id === 'ex_treadmill' || info.id === 'ex_mobility';
+                if (isTimed) return '';
+                return `
+                  <div class="app-card rounded-xl p-3 flex items-center justify-between gap-2">
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-bold truncate">${escapeHtml(info.name)}</div>
+                      <div class="text-[10px] text-muted">${escapeHtml(info.equipment)} · ${ex.sets.filter(s => s.type !== 'W').length} working sets</div>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                      <button type="button" data-w-dec="${idx}" class="w-8 h-8 rounded-lg bg-white/10 font-bold text-sm active:scale-95">-</button>
+                      <input type="number" step="0.5" data-w-val="${idx}" value="${wDisp}" class="app-input w-16 h-8 rounded-lg text-center text-xs font-bold" />
+                      <button type="button" data-w-inc="${idx}" class="w-8 h-8 rounded-lg bg-white/10 font-bold text-sm active:scale-95">+</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <button id="btnSaveAdjustedWeights" type="button" class="w-full py-3 rounded-xl bg-brand text-white font-bold text-sm active:scale-[0.99] transition">
+              Save Target Weights
+            </button>
+          </div>
+        `;
+
+        const setExWeightKg = (idx, kg) => {
+          const cleanKg = Math.max(0, Math.round(kg * 2) / 2);
+          draft.exercises[idx].sets.forEach(s => {
+            if (s.type === 'W') s.weight = Math.max(20, Math.round((cleanKg * 0.55) / 2.5) * 2.5);
+            else if (s.type === 'D') s.weight = Math.max(0, Math.round((cleanKg * 0.75) / 2.5) * 2.5);
+            else s.weight = cleanKg;
+          });
+        };
+
+        body.querySelectorAll('[data-scale-all]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const mult = Number(btn.dataset.scaleAll);
+            draft.exercises.forEach((ex, idx) => {
+              const ws = ex.sets.find(s => (s.type || 'N') === 'N');
+              if (ws && Number(ws.weight) > 0) {
+                const scaled = Math.round((Number(ws.weight) * mult) / 2.5) * 2.5;
+                setExWeightKg(idx, scaled);
+              }
+            });
+            render(body);
+          });
+        });
+
+        body.querySelectorAll('[data-w-dec]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.wDec);
+            const ws = draft.exercises[idx].sets.find(s => (s.type || 'N') === 'N') || draft.exercises[idx].sets[0];
+            const curDisp = convertWeightDisplay(ws.weight);
+            setExWeightKg(idx, toStoredKg(Math.max(0, curDisp - step)));
+            render(body);
+          });
+        });
+
+        body.querySelectorAll('[data-w-inc]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.wInc);
+            const ws = draft.exercises[idx].sets.find(s => (s.type || 'N') === 'N') || draft.exercises[idx].sets[0];
+            const curDisp = convertWeightDisplay(ws.weight);
+            setExWeightKg(idx, toStoredKg(curDisp + step));
+            render(body);
+          });
+        });
+
+        body.querySelectorAll('[data-w-val]').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const idx = Number(inp.dataset.wVal);
+            setExWeightKg(idx, toStoredKg(Math.max(0, Number(inp.value) || 0)));
+          });
+        });
+
+        body.querySelector('#btnSaveAdjustedWeights').addEventListener('click', () => {
+          const i = state.routines.findIndex(r => r.id === routineId);
+          if (i >= 0) state.routines[i] = draft;
+          saveState();
+          closeModal();
+          renderCurrentTab();
+          showToast('Target weights updated', 'check-circle-2');
+        });
+      }
+
+      openModal(`Target Weights · ${rt.name}`, '', render);
     }
 
     function confirmDeleteRoutine(routineId) {
@@ -1708,8 +2106,8 @@
             confetti({ particleCount: 90, spread: 70, origin: { y: 0.65 } });
           }
 
-          switchTab('history');
-          showToast(prCount > 0 ? `Saved! ${prCount} new PR${prCount > 1 ? 's' : ''}` : 'Workout saved!', 'trophy');
+          switchTab('progress');
+          openWorkoutCelebrationModal(finished);
         });
       });
     }
@@ -2606,12 +3004,362 @@
     // =========================================================================
     // TAB 3: PROGRESS, MUSCLE RECOVERY & BODY TRACKER
     // =========================================================================
+    // =========================================================================
+    // HEVY-STYLE ACHIEVEMENTS, WEIGHT MILESTONES & GYM MEDALS ENGINE
+    // =========================================================================
+    const WEIGHT_MILESTONES = [
+      { id: 'wm_bike', kg: 500, emoji: '🏍️', title: 'A Motorbike', desc: 'Royal Enfield Classic' },
+      { id: 'wm_car', kg: 1500, emoji: '🚗', title: 'A Compact Car', desc: 'Hatchback Sedan' },
+      { id: 'wm_elephant', kg: 4500, emoji: '🐘', title: 'An Adult Elephant', desc: 'African Bull Elephant' },
+      { id: 'wm_bus', kg: 12000, emoji: '🚌', title: 'A City Bus', desc: 'Full-size Transit Bus' },
+      { id: 'wm_boat', kg: 25000, emoji: '⛵', title: 'A Sailboat / Yacht', desc: '45-foot Cruising Yacht' },
+      { id: 'wm_truck', kg: 50000, emoji: '🚚', title: 'A Loaded Semi-Truck', desc: '18-Wheeler Freight' },
+      { id: 'wm_whale', kg: 100000, emoji: '🐋', title: 'A Blue Whale', desc: 'Largest Animal on Earth' },
+      { id: 'wm_plane', kg: 250000, emoji: '✈️', title: 'A Boeing 737 Jet', desc: 'Commercial Airliner' },
+      { id: 'wm_rocket', kg: 500000, emoji: '🚀', title: 'A Space Rocket', desc: 'Falcon 9 Launch Mass' },
+      { id: 'wm_ship', kg: 1000000, emoji: '🛳️', title: 'A Cruise Ship', desc: '1,000 Tonnes of Iron' }
+    ];
+
+    function countDeficitDays() {
+      const maint = state.nutritionGoals.maintenanceKcal || 2400;
+      const byDay = {};
+      (state.foodLogs || []).forEach(f => {
+        byDay[f.dateKey] = (byDay[f.dateKey] || 0) + (Number(f.kcal) || 0);
+      });
+      return Object.values(byDay).filter(kcal => kcal > 400 && kcal <= maint - 50).length;
+    }
+
+    function getSessionFunComparison(volKg) {
+      const v = Number(volKg) || 0;
+      if (v <= 0) return 'Great bodyweight & conditioning session!';
+      const best = [...WEIGHT_MILESTONES].reverse().find(m => v >= m.kg);
+      if (best) {
+        const mult = (v / best.kg).toFixed(1);
+        return `${best.emoji} You lifted ${mult}× ${best.title}!`;
+      }
+      const pct = Math.round((v / 500) * 100);
+      return `🏍️ That's ${pct}% of a Motorbike in one session!`;
+    }
+
+    function computeAchievements() {
+      const totalWorkouts = state.workouts.length;
+      const totalVolKg = state.workouts.reduce((s, w) => s + (Number(w.totalVolume) || 0), 0);
+      const totalSets = state.workouts.reduce((s, w) => s + (Number(w.totalSets) || 0), 0);
+      const totalDurationSec = state.workouts.reduce((s, w) => s + (Number(w.durationSec) || 0), 0);
+      const totalPRs = state.workouts.reduce((s, w) => s + (Number(w.prCount) || 0), 0);
+      const streakWeeks = getWeeklyStreak();
+      const deficitDays = countDeficitDays();
+
+      const unlockedMilestones = WEIGHT_MILESTONES.filter(m => totalVolKg >= m.kg);
+      const currentMilestone = unlockedMilestones.length ? unlockedMilestones[unlockedMilestones.length - 1] : null;
+      const nextMilestone = WEIGHT_MILESTONES.find(m => totalVolKg < m.kg) || WEIGHT_MILESTONES[WEIGHT_MILESTONES.length - 1];
+
+      const medals = [
+        { id: 'm_first', icon: '🥉', tier: 'Bronze', title: 'First Sweat', desc: 'Hit the gym 1 time', cur: totalWorkouts, target: 1, unit: 'workouts' },
+        { id: 'm_5wk', icon: '🥈', tier: 'Silver', title: 'Gym Regular', desc: 'Complete 5 workouts', cur: totalWorkouts, target: 5, unit: 'workouts' },
+        { id: 'm_15wk', icon: '🥇', tier: 'Gold', title: 'Iron Habit', desc: 'Complete 15 workouts', cur: totalWorkouts, target: 15, unit: 'workouts' },
+        { id: 'm_30wk', icon: '🏅', tier: 'Platinum', title: 'Cut Warrior', desc: 'Complete 30 workouts', cur: totalWorkouts, target: 30, unit: 'workouts' },
+        { id: 'm_100wk', icon: '💎', tier: 'Diamond', title: 'Century Lifter', desc: 'Complete 100 workouts', cur: totalWorkouts, target: 100, unit: 'workouts' },
+        { id: 'm_streak2', icon: '🔥', tier: 'Silver', title: '2-Week Streak', desc: 'Train 2 weeks straight', cur: streakWeeks, target: 2, unit: 'weeks' },
+        { id: 'm_streak4', icon: '⚡', tier: 'Gold', title: 'Monthly Machine', desc: 'Train 4 weeks straight', cur: streakWeeks, target: 4, unit: 'weeks' },
+        { id: 'm_pr1', icon: '🏆', tier: 'Bronze', title: 'PR Breaker', desc: 'Hit your first PR', cur: totalPRs, target: 1, unit: 'PRs' },
+        { id: 'm_pr10', icon: '👑', tier: 'Gold', title: 'Strength King', desc: 'Hit 10 personal records', cur: totalPRs, target: 10, unit: 'PRs' },
+        { id: 'm_boat', icon: '⛵', tier: 'Gold', title: 'Lifted a Boat', desc: '25,000 kg lifetime volume', cur: Math.round(totalVolKg), target: 25000, unit: 'kg' },
+        { id: 'm_whale', icon: '🐋', tier: 'Diamond', title: 'Lifted a Whale', desc: '100,000 kg lifetime volume', cur: Math.round(totalVolKg), target: 100000, unit: 'kg' },
+        { id: 'm_cut3', icon: '🥗', tier: 'Silver', title: 'Cut Disciplined', desc: '3 days in calorie deficit', cur: deficitDays, target: 3, unit: 'days' }
+      ].map(m => ({ ...m, unlocked: m.cur >= m.target, pct: Math.min(100, Math.round((m.cur / m.target) * 100)) }));
+
+      return {
+        totalWorkouts,
+        totalVolKg,
+        totalSets,
+        totalDurationSec,
+        totalPRs,
+        streakWeeks,
+        deficitDays,
+        unlockedMilestones,
+        currentMilestone,
+        nextMilestone,
+        medals,
+        unlockedMedalsCount: medals.filter(m => m.unlocked).length
+      };
+    }
+
+    function openWorkoutCelebrationModal(workout) {
+      const ach = computeAchievements();
+      const comp = getSessionFunComparison(workout.totalVolume);
+      const earnedMedal = ach.medals.filter(m => m.unlocked).slice(-1)[0];
+
+      openModal('Workout Complete! 🎉', `
+        <div class="space-y-4 text-center">
+          <div class="w-16 h-16 rounded-3xl bg-warn/20 text-4xl flex items-center justify-center mx-auto shadow-lg">
+            ${earnedMedal ? earnedMedal.icon : '🏅'}
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-warn">Gym Medal Earned</div>
+            <h3 class="text-lg font-bold mt-0.5">${escapeHtml(workout.name)}</h3>
+            <p class="text-xs text-brand font-semibold mt-1">${comp}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div class="app-card rounded-xl p-2.5">
+              <div class="text-[10px] text-muted uppercase">Volume</div>
+              <div class="text-sm font-bold tabular">${formatNumber(convertWeightDisplay(workout.totalVolume))} ${unitLabel()}</div>
+            </div>
+            <div class="app-card rounded-xl p-2.5">
+              <div class="text-[10px] text-muted uppercase">Sets</div>
+              <div class="text-sm font-bold tabular">${workout.totalSets}</div>
+            </div>
+            <div class="app-card rounded-xl p-2.5">
+              <div class="text-[10px] text-muted uppercase">PRs</div>
+              <div class="text-sm font-bold tabular text-warn">${workout.prCount || 0}</div>
+            </div>
+          </div>
+          <div class="app-card rounded-xl p-3 text-xs text-muted">
+            Lifetime Total: <strong class="text-white tabular">${formatNumber(convertWeightDisplay(ach.totalVolKg))} ${unitLabel()}</strong> · <strong class="text-warn">${ach.unlockedMedalsCount}/${ach.medals.length} medals</strong> unlocked
+          </div>
+          <button id="btnCloseCelebrate" type="button" class="w-full py-3 rounded-xl bg-brand text-white font-bold text-sm">View Progress & Medals</button>
+        </div>
+      `, (body) => {
+        body.querySelector('#btnCloseCelebrate').addEventListener('click', closeModal);
+      });
+    }
+
     function renderProgressTab(container) {
+      const ach = computeAchievements();
       const recovery = getMuscleRecoveryStatus();
       const latestBody = state.bodyLogs.length ? [...state.bodyLogs].sort((a, b) => b.date - a.date)[0] : null;
+      const u = unitLabel();
 
+      const subNavHtml = `
+        <div class="grid grid-cols-3 gap-1.5 app-card p-1 rounded-2xl">
+          ${[
+            { k: 'overview', label: 'Medals & All' },
+            { k: 'charts', label: 'Charts & Body' },
+            { k: 'workouts', label: `Workouts (${state.workouts.length})` }
+          ].map(t => `
+            <button type="button" data-prog-sub="${t.k}" class="py-2 rounded-xl text-xs font-bold transition ${progressSubTab === t.k ? 'bg-brand text-white shadow' : 'text-muted hover:text-white'}">${t.label}</button>
+          `).join('')}
+        </div>
+      `;
+
+      // SUB-TAB 1: OVERVIEW, HEVY WEIGHT MILESTONES & GYM MEDALS
+      if (progressSubTab === 'overview') {
+        const nextKg = ach.nextMilestone.kg;
+        const pctNext = Math.min(100, Math.round((ach.totalVolKg / nextKg) * 100));
+        const remKg = Math.max(0, nextKg - ach.totalVolKg);
+        const totalHours = (ach.totalDurationSec / 3600).toFixed(1);
+
+        container.innerHTML = `
+          ${subNavHtml}
+
+          <!-- Lifetime Overview Stats -->
+          <div class="app-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-sm">All-Time Progress</h3>
+                <p class="text-[11px] text-muted">${ach.unlockedMedalsCount} of ${ach.medals.length} medals unlocked</p>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-warn/20 text-warn">🏅 ${ach.unlockedMedalsCount} Medals</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">Workouts</div>
+                <div class="text-lg font-bold tabular text-brand">${ach.totalWorkouts}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">Total Lifted</div>
+                <div class="text-lg font-bold tabular text-success">${formatNumber(convertWeightDisplay(ach.totalVolKg))}</div>
+                <div class="text-[9px] text-muted">${u}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">Gym Time</div>
+                <div class="text-lg font-bold tabular">${totalHours}h</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">Total Sets</div>
+                <div class="text-base font-bold tabular">${ach.totalSets}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">PRs Hit</div>
+                <div class="text-base font-bold tabular text-warn">${ach.totalPRs}</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <div class="text-[10px] text-muted uppercase">Deficit Days</div>
+                <div class="text-base font-bold tabular text-success">${ach.deficitDays}</div>
+              </div>
+            </div>
+            ${state.workouts.length === 0 ? `
+              <button id="btnProgressSample" type="button" class="w-full py-2.5 rounded-xl bg-brand text-white font-semibold text-xs">Preview with Sample Logs & Unlock Medals</button>
+            ` : ''}
+          </div>
+
+          <!-- Hevy-Style "You Lifted a..." Weight Milestones -->
+          <div class="app-card rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-brand">Hevy-Style Weight Target</div>
+                <h3 class="font-bold text-base mt-0.5">
+                  ${ach.currentMilestone
+                    ? `${ach.currentMilestone.emoji} You Lifted ${ach.currentMilestone.title}!`
+                    : `${ach.nextMilestone.emoji} Next Target: ${ach.nextMilestone.title}`}
+                </h3>
+                <p class="text-xs text-muted mt-0.5">
+                  ${remKg > 0
+                    ? `${formatNumber(convertWeightDisplay(remKg))} ${u} more to lift ${ach.nextMilestone.title} (${formatNumber(convertWeightDisplay(nextKg))} ${u})`
+                    : 'All weight milestones conquered!'}
+                </p>
+              </div>
+              <span class="text-3xl">${ach.currentMilestone ? ach.currentMilestone.emoji : ach.nextMilestone.emoji}</span>
+            </div>
+
+            <div class="space-y-1">
+              <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#1F8BFF] to-[#30D158] transition-all duration-300" style="width:${pctNext}%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-muted tabular">
+                <span>${formatNumber(convertWeightDisplay(ach.totalVolKg))} ${u} lifted</span>
+                <span>${pctNext}% of ${ach.nextMilestone.title}</span>
+              </div>
+            </div>
+
+            <!-- Horizontal Milestone Trophy Shelf -->
+            <div class="flex gap-2 overflow-x-auto no-scrollbar pt-1">
+              ${WEIGHT_MILESTONES.map(m => {
+                const done = ach.totalVolKg >= m.kg;
+                return `
+                  <div class="min-w-[104px] p-2.5 rounded-xl border text-center flex-shrink-0 transition ${done ? 'bg-brand-soft border-brand/50' : 'bg-white/5 border-subtle opacity-60'}">
+                    <div class="text-2xl ${done ? '' : 'grayscale'}">${m.emoji}</div>
+                    <div class="text-[11px] font-bold mt-1 truncate">${m.title}</div>
+                    <div class="text-[10px] text-muted tabular">${formatNumber(convertWeightDisplay(m.kg))} ${u}</div>
+                    <div class="text-[9px] font-bold mt-1 ${done ? 'text-success' : 'text-muted'}">${done ? '✓ UNLOCKED' : 'LOCKED'}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Gym Medals & Achievement Badges -->
+          <div class="app-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-sm">Gym Medals & Achievements</h3>
+                <p class="text-[11px] text-muted">Earn medals every time you hit the gym</p>
+              </div>
+              <span class="text-xs font-bold text-brand tabular">${ach.unlockedMedalsCount}/${ach.medals.length}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${ach.medals.map(m => `
+                <div class="p-3 rounded-2xl border space-y-2 transition ${m.unlocked ? 'bg-warn/10 border-warn/40' : 'bg-white/5 border-subtle opacity-75'}">
+                  <div class="flex items-center justify-between">
+                    <span class="text-2xl ${m.unlocked ? '' : 'grayscale opacity-60'}">${m.icon}</span>
+                    <span class="text-[9px] font-bold uppercase px-2 py-0.5 rounded-full ${m.unlocked ? 'bg-warn text-black' : 'bg-white/10 text-muted'}">${m.unlocked ? m.tier : `${m.pct}%`}</span>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold">${m.title}</div>
+                    <div class="text-[10px] text-muted leading-snug">${m.desc}</div>
+                  </div>
+                  <div class="w-full h-1 rounded-full bg-white/10 overflow-hidden">
+                    <div class="h-full rounded-full ${m.unlocked ? 'bg-warn' : 'bg-brand'}" style="width:${m.pct}%;"></div>
+                  </div>
+                  <div class="text-[10px] text-muted tabular">${formatNumber(m.cur)} / ${formatNumber(m.target)} ${m.unit}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Quick Body & Recent Workouts Preview -->
+          <div class="app-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="font-bold text-sm">Recent Workouts</h3>
+              <button id="btnViewAllWorkoutsInProg" type="button" class="text-xs font-semibold text-brand">See All →</button>
+            </div>
+            ${state.workouts.length === 0 ? `
+              <p class="text-xs text-muted">Complete your first workout to start earning medals and lifting milestones.</p>
+            ` : `
+              <div class="divide-y divide-subtle/60">
+                ${state.workouts.slice(0, 4).map(w => `
+                  <button type="button" data-prog-open-wk="${w.id}" class="w-full py-2.5 flex items-center justify-between gap-2 text-left hover:opacity-80 transition">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold truncate">${escapeHtml(w.name)}</div>
+                      <div class="text-[10px] text-muted">${new Date(w.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} · ${w.totalSets} sets · ${formatShortDuration(w.durationSec)}</div>
+                    </div>
+                    <div class="text-right flex-shrink-0">
+                      <div class="text-xs font-bold text-brand tabular">${formatNumber(convertWeightDisplay(w.totalVolume))} ${u}</div>
+                      ${w.prCount > 0 ? `<div class="text-[10px] text-warn font-semibold">🏆 ${w.prCount} PR</div>` : ''}
+                    </div>
+                  </button>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        `;
+
+        bindProgressSubNav(container);
+        container.querySelector('#btnProgressSample')?.addEventListener('click', loadSampleHistory);
+        container.querySelector('#btnViewAllWorkoutsInProg')?.addEventListener('click', () => {
+          progressSubTab = 'workouts';
+          renderCurrentTab();
+        });
+        container.querySelectorAll('[data-prog-open-wk]').forEach(btn => {
+          btn.addEventListener('click', () => openWorkoutDetailModal(btn.dataset.progOpenWk));
+        });
+        return;
+      }
+
+      // SUB-TAB 3: ALL WORKOUTS SUMMARY PAGE
+      if (progressSubTab === 'workouts') {
+        container.innerHTML = `
+          ${subNavHtml}
+          <div class="app-card rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <div class="text-sm font-bold">All Logged Workouts</div>
+              <div class="text-[11px] text-muted tabular">${ach.totalWorkouts} sessions · ${formatNumber(convertWeightDisplay(ach.totalVolKg))} ${u} total lifted</div>
+            </div>
+            <button id="btnGoHistoryCal" type="button" class="text-xs font-semibold text-brand px-2.5 py-1.5 rounded-full bg-brand-soft">Calendar</button>
+          </div>
+
+          ${state.workouts.length === 0 ? `
+            <div class="app-card rounded-2xl p-6 text-center space-y-3">
+              <p class="text-xs text-muted">No workouts logged yet.</p>
+              <button id="btnProgressSample" type="button" class="px-4 py-2 rounded-xl bg-brand text-white text-xs font-semibold">Preview with Sample Logs</button>
+            </div>
+          ` : `
+            <div class="space-y-2.5">
+              ${state.workouts.map(w => `
+                <button type="button" data-prog-open-wk="${w.id}" class="w-full app-card rounded-2xl p-4 text-left space-y-2 hover:border-brand transition">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm truncate">${escapeHtml(w.name)}</div>
+                      <div class="text-[11px] text-muted">${new Date(w.date).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</div>
+                    </div>
+                    <span class="text-xs font-bold text-brand tabular whitespace-nowrap">${formatNumber(convertWeightDisplay(w.totalVolume))} ${u}</span>
+                  </div>
+                  <div class="text-[11px] text-muted flex items-center gap-3 tabular">
+                    <span>⏱ ${formatShortDuration(w.durationSec)}</span>
+                    <span>✅ ${w.totalSets} sets</span>
+                    <span>🏋️ ${w.exercises.length} exercises</span>
+                    ${w.prCount > 0 ? `<span class="text-warn font-bold">🏆 ${w.prCount} PR</span>` : ''}
+                  </div>
+                  <div class="text-[11px] text-success font-medium">${getSessionFunComparison(w.totalVolume)}</div>
+                </button>
+              `).join('')}
+            </div>
+          `}
+        `;
+
+        bindProgressSubNav(container);
+        container.querySelector('#btnProgressSample')?.addEventListener('click', loadSampleHistory);
+        container.querySelector('#btnGoHistoryCal')?.addEventListener('click', () => switchTab('history'));
+        container.querySelectorAll('[data-prog-open-wk]').forEach(btn => {
+          btn.addEventListener('click', () => openWorkoutDetailModal(btn.dataset.progOpenWk));
+        });
+        return;
+      }
+
+      // SUB-TAB 2: CHARTS, RECOVERY & BODY STATS
       if (state.workouts.length === 0) {
         container.innerHTML = `
+          ${subNavHtml}
           <div class="app-card rounded-2xl p-8 text-center space-y-4">
             <div class="w-14 h-14 rounded-2xl bg-brand-soft text-brand flex items-center justify-center mx-auto">
               <i data-lucide="bar-chart-3" class="w-7 h-7"></i>
@@ -2626,6 +3374,7 @@
             </div>
           </div>
         `;
+        bindProgressSubNav(container);
         container.querySelector('#btnProgressSample').addEventListener('click', loadSampleHistory);
         container.querySelector('#btnLogBodyEmpty').addEventListener('click', openLogBodyModal);
         return;
@@ -2646,6 +3395,8 @@
       });
 
       container.innerHTML = `
+        ${subNavHtml}
+
         <!-- Muscle Recovery Status -->
         <div class="app-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
@@ -2676,7 +3427,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-sm">Session Volume</h3>
-              <p class="text-[11px] text-muted">Total weight lifted (${unitLabel()})</p>
+              <p class="text-[11px] text-muted">Total weight lifted (${u})</p>
             </div>
             <span class="text-xs font-semibold text-brand px-2.5 py-1 rounded-full bg-brand-soft">Last ${Math.min(state.workouts.length, 10)}</span>
           </div>
@@ -2690,7 +3441,7 @@
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <h3 class="font-bold text-sm">Exercise Progression</h3>
-              <p class="text-[11px] text-muted">Best 1RM: <strong class="text-brand tabular">${Math.round(convertWeightDisplay(best.best1RM))} ${unitLabel()}</strong> · Max: <strong class="tabular">${Math.round(convertWeightDisplay(best.bestWeight))} ${unitLabel()}</strong></p>
+              <p class="text-[11px] text-muted">Best 1RM: <strong class="text-brand tabular">${Math.round(convertWeightDisplay(best.best1RM))} ${u}</strong> · Max: <strong class="tabular">${Math.round(convertWeightDisplay(best.bestWeight))} ${u}</strong></p>
             </div>
           </div>
           <select id="selectProgressEx" class="app-input w-full px-3 py-2 rounded-xl text-sm font-semibold">
@@ -2715,7 +3466,7 @@
           <div class="flex items-center justify-between">
             <div>
               <h3 class="font-bold text-sm">Body Stats & Weight</h3>
-              <p class="text-[11px] text-muted">${latestBody ? `Latest: ${convertWeightDisplay(latestBody.weightKg)} ${unitLabel()}${latestBody.bodyFat ? ` · ${latestBody.bodyFat}% BF` : ''}` : 'Track bodyweight & measurements'}</p>
+              <p class="text-[11px] text-muted">${latestBody ? `Latest: ${convertWeightDisplay(latestBody.weightKg)} ${u}${latestBody.bodyFat ? ` · ${latestBody.bodyFat}% BF` : ''}` : 'Track bodyweight & measurements'}</p>
             </div>
             <button id="btnLogBody" type="button" class="text-xs font-semibold text-brand px-2.5 py-1.5 rounded-full bg-brand-soft flex items-center gap-1">
               <i data-lucide="plus" class="w-3.5 h-3.5"></i> Log
@@ -2758,8 +3509,8 @@
                     <div class="text-[11px] text-muted">${escapeHtml(info.muscle)}</div>
                   </div>
                   <div class="text-right tabular flex-shrink-0">
-                    <div class="font-bold text-brand">${Math.round(convertWeightDisplay(rec.bestWeight))} ${unitLabel()}</div>
-                    <div class="text-[10px] text-muted">1RM ~${Math.round(convertWeightDisplay(rec.best1RM))} ${unitLabel()}</div>
+                    <div class="font-bold text-brand">${Math.round(convertWeightDisplay(rec.bestWeight))} ${u}</div>
+                    <div class="text-[10px] text-muted">1RM ~${Math.round(convertWeightDisplay(rec.best1RM))} ${u}</div>
                   </div>
                 </button>
               `;
@@ -2768,6 +3519,7 @@
         </div>
       `;
 
+      bindProgressSubNav(container);
       container.querySelector('#selectProgressEx').addEventListener('change', (e) => {
         progressSelectedExerciseId = e.target.value;
         renderCurrentTab();
@@ -2784,6 +3536,15 @@
       });
 
       renderCharts(muscleSets);
+    }
+
+    function bindProgressSubNav(container) {
+      container.querySelectorAll('[data-prog-sub]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          progressSubTab = btn.dataset.progSub;
+          renderCurrentTab();
+        });
+      });
     }
 
     function openLogBodyModal() {
@@ -3458,11 +4219,12 @@
       const quickStaples = [
         { id: 'fd_roti', label: '+1 Roti' },
         { id: 'fd_dal', label: '+1 Dal' },
-        { id: 'fd_egg_whole', label: '+1 Egg' },
+        { id: 'fd_paneer_lf', label: '+100g Paneer' },
         { id: 'fd_whey', label: '+1 Whey' },
-        { id: 'fd_paneer', label: '+100g Paneer' },
-        { id: 'fd_chicken', label: '+100g Chicken' },
-        { id: 'fd_white_rice', label: '+1 Rice' }
+        { id: 'fd_soya', label: '+50g Soya' },
+        { id: 'fd_vada_pav', label: '+1 Vada Pav' },
+        { id: 'fd_pizza_veg', label: '+1 Pizza Slice' },
+        { id: 'fd_veg_burger', label: '+1 Veg Burger' }
       ];
 
       const waterCount = state.waterLogs[dietSelectedDateKey] || 0;
@@ -3543,12 +4305,18 @@
           </div>
         </div>
 
-        <!-- Log Food CTA + 1-Tap Indian/Gym Staples -->
+        <!-- Log Food CTA + Quick Add Calories + 1-Tap Veg/Street Staples -->
         <div class="space-y-2.5">
-          <button id="btnLogFoodMain" type="button" class="w-full py-3 rounded-2xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition shadow-md shadow-blue-900/30">
-            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-            <span>Log Food (Roti, Dal, Paneer, Eggs...)</span>
-          </button>
+          <div class="grid grid-cols-[1fr_auto] gap-2">
+            <button id="btnLogFoodMain" type="button" class="py-3 px-3.5 rounded-2xl bg-brand hover:bg-brand-hover text-white font-semibold text-sm flex items-center justify-center gap-2 active:scale-[0.99] transition shadow-md shadow-blue-900/30">
+              <i data-lucide="plus-circle" class="w-4 h-4 flex-shrink-0"></i>
+              <span class="truncate">Log Food (Roti, Street, Pizza...)</span>
+            </button>
+            <button id="btnQuickCalorie" type="button" class="py-3 px-3.5 rounded-2xl app-card hover:border-brand text-brand font-bold text-xs flex items-center justify-center gap-1.5 active:scale-[0.98] transition whitespace-nowrap" title="Directly enter calories taken">
+              <i data-lucide="flame" class="w-4 h-4"></i>
+              <span>+ Kcal</span>
+            </button>
+          </div>
 
           <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
             ${quickStaples.map(q => `
@@ -3654,6 +4422,7 @@
       });
       container.querySelector('#btnEditDietGoals').addEventListener('click', openNutritionGoalsModal);
       container.querySelector('#btnLogFoodMain').addEventListener('click', () => openFoodPickerModal(inferCurrentMeal()));
+      container.querySelector('#btnQuickCalorie').addEventListener('click', () => openQuickCalorieModal(inferCurrentMeal()));
       container.querySelectorAll('[data-add-to-meal]').forEach(btn => {
         btn.addEventListener('click', () => openFoodPickerModal(btn.dataset.addToMeal));
       });
@@ -3756,7 +4525,7 @@
         body.innerHTML = `
           <div class="space-y-3">
             <div class="flex items-center gap-2">
-              <input id="foodSearchInput" type="text" value="${escapeHtml(q)}" placeholder="Search roti, dal, chicken, paneer..." class="app-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input id="foodSearchInput" type="text" value="${escapeHtml(q)}" placeholder="Search roti, vada pav, pizza, burger, paneer..." class="app-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
               <button id="btnNewCustomFood" type="button" class="px-3 py-2.5 rounded-xl bg-brand-soft text-brand text-xs font-bold whitespace-nowrap">+ Custom</button>
             </div>
             <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -3884,6 +4653,94 @@
       }
 
       openModal('Log Serving', '', render);
+    }
+
+    function openQuickCalorieModal(defaultMeal = 'Snacks') {
+      let meal = defaultMeal || inferCurrentMeal();
+      openModal('Quick Add Calories', `
+        <div class="space-y-3.5">
+          <p class="text-xs text-muted">Enter the calories you ate directly—macros are optional and it counts right toward your daily deficit/surplus.</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-xs font-semibold text-muted block mb-1">Calories (kcal) *</label>
+              <input id="qcKcal" type="number" inputmode="numeric" step="10" placeholder="e.g. 450" class="app-input w-full px-3 py-2.5 rounded-xl text-base font-bold text-center text-brand" />
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-muted block mb-1">Meal</label>
+              <select id="qcMeal" class="app-input w-full px-3 py-2.5 rounded-xl text-sm font-semibold h-[46px]">
+                ${MEAL_TYPES.map(m => `<option value="${m}" ${m === meal ? 'selected' : ''}>${m}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5">
+            ${[100, 200, 300, 500].map(v => `
+              <button type="button" data-qc-add="${v}" class="flex-1 py-2 rounded-xl app-card hover:border-brand text-xs font-bold tabular text-brand">+${v}</button>
+            `).join('')}
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-muted block mb-1">Label (optional)</label>
+            <input id="qcLabel" type="text" placeholder="e.g. Canteen thali, party snacks, dessert..." class="app-input w-full px-3 py-2 rounded-xl text-sm" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <div>
+              <label class="text-[10px] font-semibold text-muted block mb-1">Prot (g)</label>
+              <input id="qcProt" type="number" step="0.5" placeholder="0" class="app-input w-full px-2 py-2 rounded-xl text-xs text-center" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-muted block mb-1">Fiber (g)</label>
+              <input id="qcFib" type="number" step="0.5" placeholder="0" class="app-input w-full px-2 py-2 rounded-xl text-xs text-center" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-muted block mb-1">Fat (g)</label>
+              <input id="qcFat" type="number" step="0.5" placeholder="0" class="app-input w-full px-2 py-2 rounded-xl text-xs text-center" />
+            </div>
+            <div>
+              <label class="text-[10px] font-semibold text-muted block mb-1">Carbs (g)</label>
+              <input id="qcCarbs" type="number" step="0.5" placeholder="0" class="app-input w-full px-2 py-2 rounded-xl text-xs text-center" />
+            </div>
+          </div>
+
+          <button id="btnSaveQuickCal" type="button" class="w-full py-3 rounded-xl bg-brand text-white font-bold text-sm active:scale-[0.99] transition">
+            Add Calories to Log
+          </button>
+        </div>
+      `, (body) => {
+        const kcalInput = body.querySelector('#qcKcal');
+        kcalInput.focus();
+        body.querySelectorAll('[data-qc-add]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const cur = Number(kcalInput.value) || 0;
+            kcalInput.value = cur + Number(btn.dataset.qcAdd);
+          });
+        });
+        body.querySelector('#btnSaveQuickCal').addEventListener('click', () => {
+          const kcal = Math.round(Number(kcalInput.value) || 0);
+          if (kcal <= 0) { showToast('Enter calories greater than 0', 'alert-circle'); return; }
+          const chosenMeal = body.querySelector('#qcMeal').value || meal;
+          const label = body.querySelector('#qcLabel').value.trim() || 'Quick Calorie Entry';
+          state.foodLogs.push({
+            id: uid('fl'),
+            dateKey: dietSelectedDateKey || toDateKey(Date.now()),
+            meal: chosenMeal,
+            foodId: 'quick_kcal',
+            name: label,
+            unit: 'entry',
+            qty: 1,
+            kcal,
+            protein: Number(body.querySelector('#qcProt').value) || 0,
+            fiber: Number(body.querySelector('#qcFib').value) || 0,
+            fat: Number(body.querySelector('#qcFat').value) || 0,
+            carbs: Number(body.querySelector('#qcCarbs').value) || 0
+          });
+          saveState();
+          closeModal();
+          renderCurrentTab();
+          showToast(`Added ${kcal} kcal to ${chosenMeal}`, 'flame');
+        });
+      });
     }
 
     function openCreateCustomFoodModal(defaultMeal) {
@@ -4129,15 +4986,15 @@
       const entries = [
         { food: pick('fd_oats'), qty: 1, meal: 'Breakfast' },
         { food: pick('fd_whey'), qty: 1, meal: 'Breakfast' },
-        { food: pick('fd_egg_whole'), qty: 3, meal: 'Breakfast' },
+        { food: pick('fd_banana'), qty: 1, meal: 'Breakfast' },
         { food: pick('fd_roti'), qty: 3, meal: 'Lunch' },
         { food: pick('fd_dal'), qty: 1, meal: 'Lunch' },
         { food: pick('fd_paneer_lf'), qty: 1, meal: 'Lunch' },
         { food: pick('fd_curd'), qty: 1, meal: 'Lunch' },
-        { food: pick('fd_banana'), qty: 1, meal: 'Snacks' },
+        { food: pick('fd_vada_pav'), qty: 1, meal: 'Snacks' },
         { food: pick('fd_roti'), qty: 2, meal: 'Dinner' },
-        { food: pick('fd_chicken'), qty: 1.5, meal: 'Dinner' },
-        { food: pick('fd_sabzi'), qty: 1, meal: 'Dinner' }
+        { food: pick('fd_soya'), qty: 1, meal: 'Dinner' },
+        { food: pick('fd_palak_paneer'), qty: 1, meal: 'Dinner' }
       ];
       entries.forEach(e => {
         if (!e.food) return;
