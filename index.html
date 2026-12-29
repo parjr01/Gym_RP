@@ -4058,8 +4058,8 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <i data-lucide="heart-pulse" class="w-4 h-4 text-danger flex-shrink-0"></i>
               <div class="min-w-0">
-                <div class="text-sm font-semibold">Apple Health / Fitness Sync</div>
-                <div class="text-[11px] text-muted truncate">iOS Shortcuts bridge for workouts, calories & steps</div>
+                <div class="text-sm font-semibold">Import Steps from Apple Health</div>
+                <div class="text-[11px] text-muted truncate">Pull daily step count via iOS Shortcut</div>
               </div>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-muted flex-shrink-0"></i>
@@ -5748,43 +5748,81 @@
       };
     }
 
-    function openAppleHealthModal() {
-      const payload = buildAppleHealthPayload();
-      const jsonStr = JSON.stringify(payload, null, 2);
+    function importStepsFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const rawSteps = params.get('steps');
+        if (!rawSteps) return false;
+        const stepsVal = Math.max(0, Math.round(Number(rawSteps) || 0));
+        const dKey = params.get('date') || toDateKey(Date.now());
+        if (!state.stepLogs) state.stepLogs = {};
+        state.stepLogs[dKey] = stepsVal;
+        dietSelectedDateKey = dKey;
+        saveState();
+        // Clean query params so refresh doesn't overwrite later edits
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+        showToast(`Synced ${formatNumber(stepsVal)} steps from Apple Health!`, 'footprints');
+        return true;
+      } catch (e) { return false; }
+    }
 
-      openModal('Apple Health / Fitness Sync', `
+    function openAppleHealthModal() {
+      const todayKey = dietSelectedDateKey || toDateKey(Date.now());
+      const curSteps = state.stepLogs[todayKey] || 0;
+      const baseUrl = window.location.origin && window.location.origin !== 'null'
+        ? `${window.location.origin}${window.location.pathname}`
+        : 'https://YOUR-USERNAME.github.io/ironlog/';
+      const shortcutUrl = `${baseUrl}?steps=STEP_COUNT_HERE`;
+
+      openModal('Import Steps from Apple Health', `
         <div class="space-y-3.5">
           <div class="app-card rounded-2xl p-3 text-xs text-muted leading-relaxed">
-            Safari web apps cannot write directly to <strong class="text-white">Apple HealthKit</strong> (Apple restricts that to App Store apps), so IronLog uses a free <strong class="text-brand">iOS Shortcuts</strong> bridge to sync workouts, calories, protein, water, steps & bodyweight into Apple Health & Fitness.
+            Pull your exact <strong class="text-white">daily step count from Apple Health</strong> straight into IronLog — it automatically updates your walking burn & calorie deficit.
           </div>
 
-          <div class="app-card rounded-2xl p-3 space-y-1.5 text-xs">
-            <div class="font-bold text-white">Today's Apple Health Snapshot</div>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] tabular text-muted">
-              <div>🔥 Calories: <strong class="text-white">${payload.caloriesConsumedKcal} kcal</strong></div>
-              <div>🥩 Protein: <strong class="text-white">${payload.proteinGrams} g</strong></div>
-              <div>👟 Steps: <strong class="text-success">${formatNumber(payload.steps)}</strong></div>
-              <div>💧 Water: <strong class="text-brand">${payload.waterLiters} L</strong></div>
+          <!-- Instant Sync / Manual Input -->
+          <div class="app-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">Steps for ${todayKey}</span>
+              <span class="text-success font-bold tabular">+${Math.round(curSteps * 0.04)} kcal burn</span>
+            </div>
+            <div class="flex gap-2">
+              <input id="ahStepsInput" type="number" inputmode="numeric" value="${curSteps}" placeholder="e.g. 8540" class="app-input flex-1 px-3 py-2 rounded-xl text-base font-bold text-center text-success" />
+              <button id="btnAhSaveSteps" type="button" class="px-4 py-2 rounded-xl bg-success text-black font-bold text-xs">Save</button>
             </div>
           </div>
 
-          <button id="btnCopyHealthJson" type="button" class="w-full py-3 rounded-xl bg-brand text-white font-bold text-xs flex items-center justify-center gap-2">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Copy Today's Apple Health Payload</span>
-          </button>
-
-          <details class="app-card rounded-2xl p-3 text-xs space-y-2">
-            <summary class="font-bold cursor-pointer text-brand">Set up 1-Tap iOS Shortcut (1 min)</summary>
-            <ol class="list-decimal list-inside space-y-1.5 text-muted pt-1 leading-relaxed">
-              <li>Open the <strong>Shortcuts</strong> app on your iPhone → tap <strong>+</strong>.</li>
-              <li>Add <strong>Get Clipboard</strong> → <strong>Get Dictionary from Input</strong>.</li>
-              <li>Add <strong>Log Health Sample</strong> actions for <em>Dietary Energy</em>, <em>Protein</em>, <em>Water</em>, <em>Steps</em>, or <strong>Log Workout</strong> (Traditional Strength Training).</li>
-              <li>Tap <strong>Copy Payload</strong> above and run your Shortcut—everything syncs right into Apple Health & Fitness rings!</li>
+          <!-- Auto-Pull via 1-Tap iOS Shortcut -->
+          <div class="app-card rounded-2xl p-3.5 space-y-2.5 text-xs">
+            <div class="font-bold text-brand flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Auto-Pull from Apple Health (iOS Shortcut)</span>
+            </div>
+            <p class="text-muted leading-relaxed">Every time you run this free 3-action shortcut on your iPhone, it reads today's steps from Apple Health and opens IronLog with your steps auto-filled:</p>
+            <ol class="list-decimal list-inside space-y-1.5 text-muted leading-relaxed">
+              <li>Open <strong>Shortcuts</strong> → tap <strong>+</strong> → add <strong>Find Health Samples</strong> (Type: <em>Steps</em>, Start Date: <em>is Today</em>).</li>
+              <li>Add <strong>Calculate Statistics</strong> → pick <strong>Sum</strong>.</li>
+              <li>Add <strong>Open URL</strong> with the link below (replace <code>STEP_COUNT_HERE</code> with the <em>Sum</em> variable):</li>
             </ol>
-          </details>
+            <div class="p-2 rounded-xl bg-black/40 text-[10px] font-mono break-all text-zinc-300 border border-white/10">${escapeHtml(shortcutUrl)}</div>
+            <button id="btnCopyAhUrl" type="button" class="w-full py-2.5 rounded-xl bg-brand text-white font-bold text-xs flex items-center justify-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Shortcut URL Template</span>
+            </button>
+          </div>
         </div>
       `, (body) => {
-        body.querySelector('#btnCopyHealthJson').addEventListener('click', () => copyTextSafe(jsonStr));
+        body.querySelector('#btnAhSaveSteps').addEventListener('click', () => {
+          const val = Math.max(0, parseInt(body.querySelector('#ahStepsInput').value, 10) || 0);
+          state.stepLogs[todayKey] = val;
+          saveState();
+          closeModal();
+          renderCurrentTab();
+          showToast(`Saved ${formatNumber(val)} steps`, 'footprints');
+        });
+        body.querySelector('#btnCopyAhUrl').addEventListener('click', () => copyTextSafe(shortcutUrl));
       });
     }
 
@@ -6303,6 +6341,7 @@
     });
 
     // Boot
+    importStepsFromUrl();
     applyTheme();
     updateCloudBadge();
     renderCurrentTab();
